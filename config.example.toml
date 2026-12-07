@@ -1,0 +1,34 @@
+[db]
+db = "KworkTrackerDB"
+
+host = "postgres"
+port = 5432
+username = "postgres"
+password = "postgres"
+
+driver = "psycopg"
+
+[db.sql_alchemy]
+echo = false
+hide_parameters = true
+pool_pre_ping = true
+
+[redis]
+db = 0
+host = "redis"
+port = 6379
+username = "username"  # Optional
+password = "password"  # Optional
+
+[bot]
+token = "bot-token"
+admins = [123, 321]
+
+[kwork]
+login = "my-login"
+password = "my-password"
+category_ids = [11]
+refresh_projects_interval = "00:00:30"
+
+[log]
+level = "INFO"

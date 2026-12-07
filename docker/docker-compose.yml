@@ -1,0 +1,92 @@
+x-app-base: &app-base
+  image: kwork-tracker:0.1
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  restart: unless-stopped
+  init: true
+  volumes:
+    - ../config.toml:/app/config.toml:ro
+  networks:
+    - app
+  security_opt:
+    - no-new-privileges:true
+services:
+  postgres:
+    image: postgres:18.7-trixie
+    restart: unless-stopped
+    env_file:
+      - ./postgres/.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/18/docker
+      - ./postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+    command: >
+      postgres -c config_file=/etc/postgresql/postgresql.conf
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:?} -d $${POSTGRES_DB:?}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - app
+  redis:
+    image: redis:8.12.1-trixie
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - app
+  taskiq-worker:
+    !!merge <<: *app-base
+    command: taskiq worker kworktracker.main.taskiq.broker:broker --workers ${TASKIQ_WORKERS:?TASKIQ_WORKERS must be set}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+  taskiq-scheduler:
+    !!merge <<: *app-base
+    command: taskiq scheduler kworktracker.main.taskiq.scheduler:scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+  bot-polling:
+    !!merge <<: *app-base
+    command: python -m kworktracker.main.aiogram.polling
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+  migrations:
+    !!merge <<: *app-base
+    command: alembic upgrade head
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  redis_data:
+networks:
+  app:
+    driver: bridge

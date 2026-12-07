@@ -1,0 +1,42 @@
+from dishka import Provider, Scope, provide, provide_all
+from kwork import Kwork
+
+from kworktracker.app.kwork.cmd.refresh import RefreshKworkProject
+from kworktracker.app.kwork.port.data_provider import KworkProjectDataProvider
+from kworktracker.app.kwork.port.repo import KworkProjectRepo
+from kworktracker.config.kwork import KworkConfig
+from kworktracker.domain.factory.kwork import KworkProjectFactory
+from kworktracker.infra.kwork.provider.provider import (
+    AioHTTPKworkProjectDataProvider,
+    ProviderConfig,
+)
+from kworktracker.infra.kwork.repo import SqlAKworkProjectRepo
+
+
+class KworkProjectDomainProvider(Provider):
+    scope = Scope.APP
+
+    factory = provide(KworkProjectFactory)
+
+
+class KworkProjectHandlersProvider(Provider):
+    scope = Scope.REQUEST
+
+    handlers = provide_all(RefreshKworkProject)
+
+
+class KworkProjectAdaptersProvider(Provider):
+    scope = Scope.REQUEST
+
+    repo = provide(SqlAKworkProjectRepo, provides=KworkProjectRepo)
+
+    @provide(scope=Scope.APP)
+    async def project_data_provider(
+        self, config: KworkConfig, kwork: Kwork
+    ) -> KworkProjectDataProvider:
+        return AioHTTPKworkProjectDataProvider(
+            kwork=kwork,
+            config=ProviderConfig(
+                category_ids=list(config.category_ids),
+            ),
+        )

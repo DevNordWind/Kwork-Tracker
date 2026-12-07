@@ -1,0 +1,100 @@
+[project]
+name = "kworktracker"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+license = "MIT"
+authors = [{ name = "Ivan", email = "dev.ivanzakharov@gmail.com" }]
+dependencies = [
+  "aiogram[fast]>=3.34.0",
+  "alembic>=1.20.1",
+  "curl-cffi>=0.17.0",
+  "dature[toml]>=1.7.0",
+  "dishka>=1.10.1",
+  "fluent-compiler>=1.1",
+  "kwork>=0.2.0",
+  "orjson>=3.13.0",
+  "psycopg[binary]>=3.3.9",
+  "sqlalchemy[asyncio]>=2.1.10",
+  "taskiq>=0.13.0",
+  "taskiq-redis>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+  "polyfactory>=3.5.0",
+  "pre-commit>=4.7.0",
+  "pyrefly>=1.5.2",
+  "pytest>=9.2.0",
+  "pytest-asyncio>=1.5.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.6",
+  "slotscheck>=0.21.0",
+  "testcontainers[postgres]>=4.15.0",
+  "tombi>=1.11.4",
+  "typos>=1.53.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.coverage.run]
+source = ["kworktracker"]
+branch = true
+omit = ["*/infra/framework/sql_a/migration/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+skip_empty = true
+fail_under = 70
+exclude_also = [
+  "\\.\\.\\.$",
+  "@(abc\\.)?abstractmethod",
+  "@overload",
+  "if TYPE_CHECKING:",
+]
+
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+search-path = ["src", "."]
+python-version = "3.14"
+preset = "strict"
+
+[tool.pytest]
+log_cli = true
+log_cli_level = "INFO"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["COM812", "ISC001", "D1", "PLR0913", "PLR0917", "CPY001", "TC"]
+
+[tool.ruff.lint.flake8-type-checking]
+exempt-modules = ["typing", "typing_extensions", "dishka"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "PT011",  # pytest-raises-too-broad
+  "S101",  # assert
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.slotscheck]
+strict-imports = true
+exclude-modules = '^kworktracker\.infra\.framework\.sql_a\.migration(\.|$)'

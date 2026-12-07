@@ -1,0 +1,2 @@
+[files]
+extend-exclude = ["src/kworktracker/infra/framework/sql_a/migration/versions/"]
