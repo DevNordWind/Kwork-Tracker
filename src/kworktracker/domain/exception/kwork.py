@@ -4,7 +4,10 @@ from kworktracker.domain.exception.common import (
     DomainConflictError,
     DomainRuleViolationError,
 )
-from kworktracker.domain.value_object.kwork import KworkProjectId
+from kworktracker.domain.value_object.kwork import (
+    KworkProjectExternalId,
+    KworkProjectId,
+)
 
 from .common import (
     DomainError,
@@ -18,7 +21,7 @@ class KworkProjectError(DomainError): ...
 
 
 class KworkProjectNotFoundError(KworkProjectError, EntityNotFoundError):
-    def __init__(self, ident: KworkProjectId) -> None:
+    def __init__(self, ident: KworkProjectId | KworkProjectExternalId) -> None:
         super().__init__(ident=str(ident), entity_kind=_ENTITY_KIND)
 
 
