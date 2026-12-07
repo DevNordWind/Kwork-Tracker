@@ -1,7 +1,10 @@
 from kworktracker.domain.entity.kwork import KworkProject
 from kworktracker.domain.port.clock import Clock
 from kworktracker.domain.port.uuid_provider import UUIDProvider
-from kworktracker.domain.value_object.kwork import KworkProjectData, KworkProjectId
+from kworktracker.domain.value_object.kwork import (
+    FetchedProjectSnapshot,
+    KworkProjectId,
+)
 
 
 class KworkProjectFactory:
@@ -9,9 +12,9 @@ class KworkProjectFactory:
         self._clock = clock
         self._uuid_provider = uuid_provider
 
-    def make(self, data: KworkProjectData) -> KworkProject:
+    def make(self, fetched: FetchedProjectSnapshot) -> KworkProject:
         return KworkProject.make(
             project_id=KworkProjectId(self._uuid_provider()),
-            data=data,
+            fetched=fetched,
             created_at=self._clock.now(),
         )

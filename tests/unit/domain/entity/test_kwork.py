@@ -3,35 +3,54 @@ import pytest
 from kworktracker.domain.exception.common import DomainRuleViolationError
 from kworktracker.domain.exception.kwork import KworkProjectRuleViolationError
 from tests.const import FIXED_AWARE_DT
-from tests.factory.kwork import KworkProjectDataFactory, KworkProjectFactory
+from tests.factory.kwork import (
+    FetchedProjectSnapshotFactory,
+    KworkProjectFactory,
+    KworkProjectSnapshotFactory,
+)
 
 
-class TestKworkProjectSyncData:
-    def test_sync_data_andrefresh(
+class TestKworkProjectSync:
+    def test_sync_data_and_refresh(
         self,
     ) -> None:
         # Arrange
         project = KworkProjectFactory.build(
-            data=KworkProjectDataFactory.build(id=1, name="Original name")
+            fetched=FetchedProjectSnapshotFactory.build(
+                external_id=1,
+                snapshot=KworkProjectSnapshotFactory.build(name="Original name"),
+            )
         )
-        new_data = KworkProjectDataFactory.build(id=1, name="New name")
+
+        fetched = FetchedProjectSnapshotFactory.build(
+            external_id=1,
+            snapshot=KworkProjectSnapshotFactory.build(name="New name"),
+        )
 
         # Act
-        project.sync_data(now=FIXED_AWARE_DT, new_data=new_data)
+        project.sync(now=FIXED_AWARE_DT, fetched=fetched)
 
         # Assert
-        assert project.data == new_data
+        assert project.snapshot == fetched.snapshot
         assert project.refreshed_at == FIXED_AWARE_DT
 
     def test_reject_data_with_different_id(
         self,
     ) -> None:
         # Arrange
-        project = KworkProjectFactory.build(data=KworkProjectDataFactory.build(id=1))
-        new_data = KworkProjectDataFactory.build(id=2)
+        project = KworkProjectFactory.build(
+            fetched=FetchedProjectSnapshotFactory.build(
+                external_id=1,
+                snapshot=KworkProjectSnapshotFactory.build(),
+            )
+        )
+        fetched = FetchedProjectSnapshotFactory.build(
+            external_id=2,
+            snapshot=KworkProjectSnapshotFactory.build(),
+        )
 
         # Act & Assert
         with pytest.raises(KworkProjectRuleViolationError) as e:
-            project.sync_data(now=FIXED_AWARE_DT, new_data=new_data)
+            project.sync(now=FIXED_AWARE_DT, fetched=fetched)
 
         assert isinstance(e.value, DomainRuleViolationError)

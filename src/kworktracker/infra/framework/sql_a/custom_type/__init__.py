@@ -1,4 +1,4 @@
 from .common import TzAwareDatetimeType
-from .kwork import KworkProjectDataType
+from .kwork import KworkProjectSnapshotType
 
-__all__ = ("KworkProjectDataType", "TzAwareDatetimeType")
+__all__ = ("KworkProjectSnapshotType", "TzAwareDatetimeType")

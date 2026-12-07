@@ -21,7 +21,7 @@ class NewProjectRenderer(Renderer[NewProjectNotification]):
 
     @override
     def __call__(self, notification: NewProjectNotification) -> RenderedMessage:
-        p = notification.project
+        p = notification.project.snapshot
 
         return RenderedMessage(
             text=self._text(

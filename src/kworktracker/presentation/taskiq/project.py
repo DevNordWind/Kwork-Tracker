@@ -15,7 +15,9 @@ from kworktracker.app.kwork.port.data_provider import (
     RetryableKworkProjectDataProviderError,
 )
 from kworktracker.config.kwork import KworkConfig
-from kworktracker.domain.value_object.kwork import KworkProjectData
+from kworktracker.domain.value_object.kwork import (
+    FetchedProjectSnapshot,
+)
 
 REFRESH_PROJECT_TASK_NAME: Final[str] = "REFRESH_PROJECT_TASK"
 FETCH_AND_EXECUTE_TASK_NAME: Final[str] = "FETCH_AND_EXECUTE"
@@ -25,9 +27,9 @@ def register_project_tasks(broker: AsyncBroker, config: KworkConfig) -> None:
     @broker.task(task_name=REFRESH_PROJECT_TASK_NAME, retry_on_error=False)
     @inject(patch_module=True)
     async def refresh_project(
-        fetched_data: KworkProjectData, handler: FromDishka[RefreshKworkProject]
+        fetched: FetchedProjectSnapshot, handler: FromDishka[RefreshKworkProject]
     ) -> None:
-        await handler(RefreshKworkProjectCmd(fetched_data=fetched_data))
+        await handler(RefreshKworkProjectCmd(fetched=fetched))
 
     @broker.task(
         task_name=FETCH_AND_EXECUTE_TASK_NAME,
@@ -46,7 +48,7 @@ def register_project_tasks(broker: AsyncBroker, config: KworkConfig) -> None:
 
         sem = Semaphore(value=50)
 
-        async def _task(fetched_data: KworkProjectData) -> None:
+        async def _task(fetched_data: FetchedProjectSnapshot) -> None:
             async with sem:
                 # pyrefly: ignore[no-matching-overload]
                 await refresh_project.kiq(fetched_data)

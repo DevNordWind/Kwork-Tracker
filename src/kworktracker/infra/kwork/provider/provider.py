@@ -7,7 +7,9 @@ from kworktracker.app.kwork.port.data_provider import (
     KworkProjectDataProvider,
     NonRetryableKworkProjectDataProviderError,
 )
-from kworktracker.domain.value_object.kwork import KworkProjectData
+from kworktracker.domain.value_object.kwork import (
+    FetchedProjectSnapshot,
+)
 from kworktracker.infra.kwork.provider.mapper import ProjectDataMapper
 
 
@@ -32,7 +34,7 @@ class AioHTTPKworkProjectDataProvider(KworkProjectDataProvider):
     @override
     async def fetch(
         self,
-    ) -> list[KworkProjectData]:
+    ) -> list[FetchedProjectSnapshot]:
         try:
             projects = await self._kwork.get_projects(
                 categories_ids=self._config.category_ids, page=1

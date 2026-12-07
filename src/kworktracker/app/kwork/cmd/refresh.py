@@ -10,19 +10,19 @@ from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.enums.user import UserRole
 from kworktracker.domain.factory.kwork import KworkProjectFactory
 from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.value_object.kwork import KworkProjectData
+from kworktracker.domain.value_object.kwork import FetchedProjectSnapshot
 
 NOTIFICATION_FRESHNESS: Final[timedelta] = timedelta(minutes=5)
 
 
 @dataclass(slots=True, frozen=True)
 class NewProjectNotification(Notification):
-    project: KworkProjectData
+    project: FetchedProjectSnapshot
 
 
 @dataclass(slots=True, frozen=True)
 class RefreshKworkProjectCmd:
-    fetched_data: KworkProjectData
+    fetched: FetchedProjectSnapshot
 
 
 class RefreshKworkProject:
@@ -44,21 +44,21 @@ class RefreshKworkProject:
 
     async def __call__(self, cmd: RefreshKworkProjectCmd) -> UUID | None:
         current_project = await self._project_repo.get_by_external_id(
-            external_id=cmd.fetched_data.id
+            external_id=cmd.fetched.external_id
         )
 
         if current_project is not None:
-            current_project.sync_data(now=self._clock.now(), new_data=cmd.fetched_data)
+            current_project.sync(now=self._clock.now(), fetched=cmd.fetched)
             await self._session.commit()
             return None
 
-        new_project = self._project_factory.make(data=cmd.fetched_data)
+        new_project = self._project_factory.make(fetched=cmd.fetched)
         new_project_id = new_project.id
         await self._project_repo.add(project=new_project)
         await self._session.commit()
 
         if (
-            cmd.fetched_data.created_at.value + NOTIFICATION_FRESHNESS
+            cmd.fetched.snapshot.created_at.value + NOTIFICATION_FRESHNESS
             <= self._clock.now().value
         ):
             return new_project_id
@@ -69,7 +69,7 @@ class RefreshKworkProject:
 
         await self._notification.send_many(
             user_ids=[user.id for user in users],
-            notification=NewProjectNotification(project=cmd.fetched_data),
+            notification=NewProjectNotification(project=cmd.fetched),
         )
 
         return new_project_id

@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from typing import override
 
 from kworktracker.app.common.exception import ExternalServiceError
-from kworktracker.domain.value_object.kwork import KworkProjectData
+from kworktracker.domain.value_object.kwork import FetchedProjectSnapshot
 
 
 class KworkProjectDataProviderError(ExternalServiceError):
@@ -38,6 +38,6 @@ class KworkProjectDataProvider(ABC):
     @abstractmethod
     async def fetch(
         self,
-    ) -> list[KworkProjectData]:
+    ) -> list[FetchedProjectSnapshot]:
         """Returns projects from the first page."""
         raise NotImplementedError

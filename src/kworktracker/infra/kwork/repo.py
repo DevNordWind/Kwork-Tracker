@@ -1,6 +1,6 @@
 from typing import override
 
-from sqlalchemy import BigInteger, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
@@ -25,8 +25,6 @@ class SqlAKworkProjectRepo(KworkProjectRepo):
 
     @override
     async def get_by_external_id(self, external_id: int) -> KworkProject | None:
-        stmt = select(KworkProject).where(
-            project_table.c.data["id"].astext.cast(BigInteger) == external_id
-        )
+        stmt = select(KworkProject).where(project_table.c.external_id == external_id)
 
         return await self._session.scalar(stmt)

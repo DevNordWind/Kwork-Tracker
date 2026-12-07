@@ -12,7 +12,7 @@ from kworktracker.domain.exception.user import UserAlreadyExistsError
 class IntegrityErrorMapper:
     MAPPING: Mapping[str, type[DomainError | AppError]] = MappingProxyType(
         {
-            "uq_KworkProject_data_id": KworkProjectAlreadyExistsErrorError,
+            "ix_KworkProject_external_id": KworkProjectAlreadyExistsErrorError,
             "uq_User_telegram_id": UserAlreadyExistsError,
             "pk_User": UserAlreadyExistsError,
         },
