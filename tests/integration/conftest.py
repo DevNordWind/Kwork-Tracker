@@ -16,7 +16,6 @@ from kworktracker.infra.framework.sql_a.table import map_all
 from kworktracker.main.ioc import (
     ConfigProvider,
     KworkProjectDomainProvider,
-    UserAdaptersProvider,
     UserDomainProvider,
     UserHandlersProvider,
 )
@@ -24,6 +23,8 @@ from tests.integration.ioc import (
     TestCommonAdaptersProvider,
     TestKworkProjectAdaptersProvider,
     TestSqlAlchemyProvider,
+    TestUserAdaptersProvider,
+    TestUserDomainProvider,
 )
 from tests.integration.ioc.kwork import TestKworkProjectHandlersProvider
 
@@ -78,9 +79,10 @@ async def container(
         TestCommonAdaptersProvider(),
         TestKworkProjectHandlersProvider(),
         ConfigProvider(),
-        UserAdaptersProvider(),
+        TestUserAdaptersProvider(),
         UserDomainProvider(),
         UserHandlersProvider(),
+        TestUserDomainProvider(),
         TestSqlAlchemyProvider(db_connection_url),
         skip_validation=False,
     )

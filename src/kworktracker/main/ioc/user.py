@@ -1,9 +1,10 @@
 from dishka import Provider, Scope, provide, provide_all
+from dishka.dependency_source.composite import CompositeDependencySource
 
-from kworktracker.app.user.cmd.register import RegisterUser
+from kworktracker.app.user.cmd.sync import SyncUser
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.user.factory import UserFactory
 from kworktracker.domain.user.port import UserAdminsProvider
+from kworktracker.domain.user.service import UserService
 from kworktracker.infra.user.admin_provider import ConfigAdminsProvider
 from kworktracker.infra.user.repo import SqlAUserRepo
 
@@ -11,13 +12,13 @@ from kworktracker.infra.user.repo import SqlAUserRepo
 class UserDomainProvider(Provider):
     scope = Scope.APP
 
-    factory = provide(UserFactory)
+    factory: CompositeDependencySource = provide(UserService)
 
 
 class UserHandlersProvider(Provider):
     scope = Scope.REQUEST
 
-    handlers = provide_all(RegisterUser)
+    handlers = provide_all(SyncUser)
 
 
 class UserAdaptersProvider(Provider):

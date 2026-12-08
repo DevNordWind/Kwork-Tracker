@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.user.entity import User
 from kworktracker.domain.user.enums import UserRole
-from kworktracker.domain.user.value_object import UserId
+from kworktracker.domain.user.value_object import TelegramId, UserId
 from kworktracker.infra.framework.sql_a.table.user import user_table
 
 
@@ -34,5 +34,11 @@ class SqlAUserRepo(UserRepo):
     @override
     async def get(self, user_id: UserId) -> User | None:
         stmt = select(User).where(user_table.c.id == user_id)
+
+        return await self._session.scalar(stmt)
+
+    @override
+    async def get_by_telegram_id(self, telegram_id: TelegramId) -> User | None:
+        stmt = select(User).where(user_table.c.telegram_id == telegram_id)
 
         return await self._session.scalar(stmt)

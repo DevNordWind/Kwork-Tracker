@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from typing import override
 
 from kworktracker.domain.common.port import Clock, UUIDProvider
-from kworktracker.domain.user.factory import UserFactory
 from kworktracker.domain.user.port import UserAdminsProvider
+from kworktracker.domain.user.service import UserService
 from kworktracker.domain.user.value_object import TelegramId
 
 
@@ -28,8 +28,8 @@ class UserFactoryBuilder:
         uuid_provider: UUIDProvider | None = None,
         clock: Clock | None = None,
         admins_provider: UserAdminsProvider | None = None,
-    ) -> UserFactory:
-        return UserFactory(
+    ) -> UserService:
+        return UserService(
             uuid_provider=uuid_provider or self.uuid_provider,
             clock=clock or self.clock,
             admins_provider=admins_provider or self.admins_provider,
