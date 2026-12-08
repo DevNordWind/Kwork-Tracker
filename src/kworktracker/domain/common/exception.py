@@ -28,6 +28,26 @@ class DomainConflictError(DomainError):
         return f"{self.entity_kind} conflict: {self.reason}"
 
 
+class DomainPermissionDeniedError(DomainError):
+    def __init__(
+        self,
+        entity_kind: str,
+        action: str,
+        reason: str | None = None,
+    ) -> None:
+        super().__init__(entity_kind, action, reason)
+        self.entity_kind = entity_kind
+        self.action = action
+        self.reason = reason
+
+    @override
+    def __str__(self) -> str:
+        message = f"{self.entity_kind}: permission denied while trying to {self.action}"
+        if self.reason is not None:
+            message += f" ({self.reason})"
+        return message
+
+
 class DomainRuleViolationError(DomainError):
     def __init__(self, entity_kind: str, rule: str, action: str) -> None:
         super().__init__(entity_kind, rule, action)

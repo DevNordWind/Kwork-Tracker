@@ -3,6 +3,7 @@ from typing import Final
 from kworktracker.domain.common.exception import (
     DomainConflictError,
     DomainError,
+    DomainPermissionDeniedError,
     DomainRuleViolationError,
     EntityNotFoundError,
 )
@@ -25,6 +26,11 @@ class KworkProjectNotFoundError(KworkProjectError, EntityNotFoundError):
 class KworkProjectConflictError(KworkProjectError, DomainConflictError):
     def __init__(self, reason: str) -> None:
         super().__init__(reason=reason, entity_kind=ENTITY_KIND)
+
+
+class KworkProjectPermissionDeniedError(KworkProjectError, DomainPermissionDeniedError):
+    def __init__(self, action: str, reason: str | None = None) -> None:
+        super().__init__(entity_kind=ENTITY_KIND, action=action, reason=reason)
 
 
 class KworkProjectAlreadyExistsErrorError(KworkProjectConflictError):
