@@ -42,7 +42,7 @@ def register_project_tasks(broker: AsyncBroker, config: KworkConfig) -> None:
     async def fetch_and_execute_syncs(
         provider: FromDishka[KworkProjectDataProvider],
     ) -> None:
-        fetched = await provider.fetch()
+        fetched = await provider.fetch_many()
         if not fetched:
             return
 

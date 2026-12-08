@@ -28,10 +28,21 @@ class NonRetryableKworkProjectDataProviderError(
     """Permanent provider error."""
 
 
+class KworkProjectDataProviderNotFoundError(NonRetryableKworkProjectDataProviderError):
+    def __init__(self, requested_project_id: int | None, reason: str) -> None:
+        super().__init__(reason=reason)
+        self.requested_project_id = requested_project_id
+
+
 class KworkProjectDataProvider(ABC):
     @abstractmethod
-    async def fetch(
+    async def fetch_many(
         self,
     ) -> list[FetchedProjectSnapshot]:
         """Returns projects from the first page."""
+        raise NotImplementedError
+
+    @abstractmethod
+    async def fetch(self, project_id: int) -> FetchedProjectSnapshot:
+        """Returns projects by id."""
         raise NotImplementedError

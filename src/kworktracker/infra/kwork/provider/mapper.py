@@ -13,6 +13,7 @@ from kwork.schema import WantWorker
 
 from kworktracker.app.kwork.port.data_provider import (
     KworkProjectDataProviderError,
+    KworkProjectDataProviderNotFoundError,
     NonRetryableKworkProjectDataProviderError,
     RetryableKworkProjectDataProviderError,
 )
@@ -74,16 +75,26 @@ _RETRYABLE_STATUSES: frozenset[int] = frozenset(
 )
 
 
-def map_kwork_error(e: Exception) -> KworkProjectDataProviderError:  # noqa: PLR0911
+def map_kwork_error(  # noqa: PLR0911
+    e: Exception, requested_project_id: int | None = None
+) -> KworkProjectDataProviderError:
     match e:
         case KworkHTTPException(status=int(status)) if status in _RETRYABLE_STATUSES:
             return RetryableKworkProjectDataProviderError(
                 reason=f"Kwork HTTP {status} on {e.method} {e.endpoint}"
             )
         case KworkHTTPException(status=int(status)):
-            return NonRetryableKworkProjectDataProviderError(
-                reason=f"Kwork HTTP {status} on {e.method} {e.endpoint}"
-            )
+            reason = f"Kwork HTTP {status} on {e.method} {e.endpoint}"
+            match status:
+                case HTTPStatus.NOT_FOUND:
+                    return KworkProjectDataProviderNotFoundError(
+                        requested_project_id=requested_project_id,
+                        reason=f"The requested project with id {requested_project_id} was not found"  # noqa: E501
+                        if requested_project_id is not None
+                        else reason,
+                    )
+                case _:
+                    return NonRetryableKworkProjectDataProviderError(reason=reason)
         case KworkHTTPException():
             return RetryableKworkProjectDataProviderError(
                 reason=f"Invalid response from Kwork on {e.method} {e.endpoint}"
