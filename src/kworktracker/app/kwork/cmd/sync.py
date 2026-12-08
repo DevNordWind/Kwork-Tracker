@@ -21,11 +21,11 @@ class NewProjectNotification(Notification):
 
 
 @dataclass(slots=True, frozen=True)
-class RefreshKworkProjectCmd:
+class SyncKworkProjectCmd:
     fetched: FetchedProjectSnapshot
 
 
-class RefreshKworkProject:
+class SyncKworkProject:
     def __init__(
         self,
         project_repo: KworkProjectRepo,
@@ -42,7 +42,7 @@ class RefreshKworkProject:
         self._notification = notification
         self._clock = clock
 
-    async def __call__(self, cmd: RefreshKworkProjectCmd) -> UUID | None:
+    async def __call__(self, cmd: SyncKworkProjectCmd) -> UUID | None:
         current_project = await self._project_repo.get_by_external_id(
             external_id=cmd.fetched.external_id
         )

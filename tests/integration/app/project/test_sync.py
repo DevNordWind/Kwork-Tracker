@@ -1,9 +1,9 @@
 from datetime import timedelta
 
 from kworktracker.app.common.port import DatabaseSession
-from kworktracker.app.kwork.cmd.refresh import (
+from kworktracker.app.kwork.cmd.sync import (
     NOTIFICATION_FRESHNESS,
-    RefreshKworkProjectCmd,
+    SyncKworkProjectCmd,
 )
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
@@ -23,7 +23,7 @@ from tests.stub import StubClock
 from .factory import RerfreshKworkProjectFactory
 
 
-class TestRefreshKworkProjectHappyPath:
+class TestSyncKworkProjectHappyPath:
     async def test_creates_new_project_and_send_notifications(
         self,
         refresh_factory: RerfreshKworkProjectFactory,
@@ -40,7 +40,7 @@ class TestRefreshKworkProjectHappyPath:
         sut = refresh_factory.make()
 
         # Act
-        project_id = await sut(RefreshKworkProjectCmd(fetched=fetched))
+        project_id = await sut(SyncKworkProjectCmd(fetched=fetched))
 
         # Assert
         assert project_id is not None
@@ -72,7 +72,7 @@ class TestRefreshKworkProjectHappyPath:
         sut = refresh_factory.make(clock=StubClock(now=now.value))
 
         # Act
-        project_id = await sut(RefreshKworkProjectCmd(fetched=fetched))
+        project_id = await sut(SyncKworkProjectCmd(fetched=fetched))
 
         # Assert
         assert project_id is not None
@@ -114,7 +114,7 @@ class TestRefreshKworkProjectHappyPath:
         sut = refresh_factory.make(clock=StubClock(now=now.value))
 
         # Act
-        project_id = await sut(RefreshKworkProjectCmd(fetched=new_fetched))
+        project_id = await sut(SyncKworkProjectCmd(fetched=new_fetched))
 
         # Assert
         assert project_id is None

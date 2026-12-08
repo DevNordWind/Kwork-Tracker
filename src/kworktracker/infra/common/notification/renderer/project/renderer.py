@@ -4,7 +4,7 @@ from typing import override
 from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from kworktracker.app.kwork.cmd.refresh import NewProjectNotification
+from kworktracker.app.kwork.cmd.sync import NewProjectNotification
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.abc import (
     RenderedMessage,

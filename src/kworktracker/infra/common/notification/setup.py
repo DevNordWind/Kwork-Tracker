@@ -1,4 +1,4 @@
-from kworktracker.app.kwork.cmd.refresh import NewProjectNotification
+from kworktracker.app.kwork.cmd.sync import NewProjectNotification
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.project import NewProjectRenderer
 from kworktracker.presentation.port.text import Text

@@ -3,7 +3,7 @@ from unittest.mock import NonCallableMagicMock, create_autospec
 
 from kworktracker.app.common.port import DatabaseSession
 from kworktracker.app.common.port.notification import NotificationService
-from kworktracker.app.kwork.cmd.refresh import RefreshKworkProject
+from kworktracker.app.kwork.cmd.sync import SyncKworkProject
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.factory.kwork import KworkProjectFactory
@@ -32,10 +32,10 @@ class RerfreshKworkProjectFactory:
         self,
         notification: NonCallableMagicMock | None = None,
         clock: Clock | None = None,
-    ) -> RefreshKworkProject:
+    ) -> SyncKworkProject:
         self.project_factory._clock = clock or self.clock  # noqa: SLF001
 
-        return RefreshKworkProject(
+        return SyncKworkProject(
             project_repo=self.project_repo,
             project_factory=self.project_factory,
             user_repo=self.user_repo,
