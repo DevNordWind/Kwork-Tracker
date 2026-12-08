@@ -8,7 +8,7 @@ from dishka.integrations.aiogram import setup_dishka
 
 from kworktracker.config.config import Config
 from kworktracker.infra.framework.sql_a.table import map_all
-from kworktracker.main.ioc import PROVIDERS
+from kworktracker.main.ioc import PROVIDERS, AiogramAdaptersProvider
 from kworktracker.presentation.aiogram import make_dispatcher
 
 logger = logging.getLogger(__name__)
@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 async def main() -> None:
     map_all()
-    container = make_async_container(*PROVIDERS)
+    container = make_async_container(*PROVIDERS, AiogramAdaptersProvider())
     config = await container.get(Config)
     config.log.setup()
 

@@ -17,7 +17,7 @@ user_table = Table(
         UUID,
         primary_key=True,
     ),
-    Column("telegram_id", BigInteger, nullable=False, unique=True),
+    Column("telegram_id", BigInteger, nullable=False, unique=True, index=True),
     Column("role", Enum(UserRole), nullable=False),
     Column("reg_at", TzAwareDatetimeType, nullable=False),
     Column("refreshed_at", TzAwareDatetimeType, nullable=True),

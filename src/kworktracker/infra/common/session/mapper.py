@@ -11,7 +11,7 @@ class IntegrityErrorMapper:
     MAPPING: Mapping[str, type[DomainError | AppError]] = MappingProxyType(
         {
             "ix_KworkProject_external_id": KworkProjectAlreadyExistsErrorError,
-            "uq_User_telegram_id": UserAlreadyExistsError,
+            "ix_User_telegram_id": UserAlreadyExistsError,
             "pk_User": UserAlreadyExistsError,
         },
     )

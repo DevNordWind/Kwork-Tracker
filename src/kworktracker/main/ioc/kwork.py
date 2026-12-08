@@ -14,13 +14,10 @@ from kworktracker.infra.kwork.provider.provider import (
 )
 from kworktracker.infra.kwork.reader import SqlAKworkProjectReader
 from kworktracker.infra.kwork.repo import SqlAKworkProjectRepo
-from tests.factory.kwork import KworkProjectFactory
 
 
 class KworkProjectDomainProvider(Provider):
     scope = Scope.APP
-
-    factory = provide(KworkProjectFactory)
 
 
 class KworkProjectHandlersProvider(Provider):

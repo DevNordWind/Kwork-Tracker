@@ -1,24 +1,24 @@
 from typing import override
 
 from aiogram.filters import Filter
-from aiogram.types import TelegramObject, User
+from aiogram.types import TelegramObject
 from dishka import FromDishka
 from dishka.integrations.aiogram import inject
 
-from kworktracker.domain.user.port import UserAdminsProvider
+from kworktracker.domain.common.value_object import UserActor
+from kworktracker.domain.user.enums import UserRole
 
 
-class IsAdminFilter(Filter):
+class RoleFilter(Filter):
+    def __init__(self, required_role: UserRole = UserRole.ADMIN) -> None:
+        self._required_role = required_role
+
     @override
     @inject
     # pyrefly: ignore[bad-override-mutable-attribute]
     async def __call__(
         self,
         event: TelegramObject,
-        admins_provider: FromDishka[UserAdminsProvider],
-        event_from_user: User | None = None,
+        user_actor: FromDishka[UserActor],
     ) -> bool:
-        if event_from_user is None:
-            return False
-
-        return event_from_user.id in admins_provider.get()
+        return user_actor.role == self._required_role
