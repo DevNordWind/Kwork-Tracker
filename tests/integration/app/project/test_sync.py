@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+import pytest
+
 from kworktracker.app.common.port import DatabaseSession
 from kworktracker.app.kwork.cmd.sync import (
     NOTIFICATION_FRESHNESS,
@@ -7,10 +9,12 @@ from kworktracker.app.kwork.cmd.sync import (
 )
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
+from kworktracker.domain.kwork.exception import KworkProjectPermissionDeniedError
 from kworktracker.domain.kwork.value_object import (
     FetchedProjectSnapshot,
     KworkProjectId,
 )
+from kworktracker.domain.user.enums import UserRole
 from tests.const import FIXED_AWARE_DT
 from tests.factory.kwork import (
     FetchedProjectSnapshotFactory,
@@ -18,6 +22,7 @@ from tests.factory.kwork import (
     KworkProjectSnapshotFactory,
 )
 from tests.factory.user import UserFactory
+from tests.integration.fake import FakeActorProvider
 from tests.stub import StubClock
 
 from .factory import SyncKworkProjectFactory
@@ -126,3 +131,19 @@ class TestSyncKworkProjectHappyPath:
         assert refreshed_project.refreshed_at == now
 
         sync_factory.notification.send_many.assert_not_called()
+
+
+class TestSyncKworkProjectNegativePath:
+    async def test_raises_on_forbidden_actor(
+        self,
+        sync_factory: SyncKworkProjectFactory,
+    ) -> None:
+        # Arrange
+        fetched: FetchedProjectSnapshot = FetchedProjectSnapshotFactory.build()
+        sut = sync_factory.make(
+            actor_provider=FakeActorProvider.make_with_user(user_role=UserRole.STRANGER)
+        )
+
+        # Act & Assert
+        with pytest.raises(KworkProjectPermissionDeniedError):
+            await sut(SyncKworkProjectCmd(fetched=fetched))

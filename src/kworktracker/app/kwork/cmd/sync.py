@@ -3,12 +3,17 @@ from datetime import timedelta
 from typing import Final
 from uuid import UUID
 
-from kworktracker.app.common.port import DatabaseSession, NotificationService
+from kworktracker.app.common.port import (
+    ActorProvider,
+    DatabaseSession,
+    NotificationService,
+)
 from kworktracker.app.common.port.notification import Notification
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.common.port import Clock, UUIDProvider
 from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.policy import KworkProjectAccessPolicy
 from kworktracker.domain.kwork.value_object import (
     FetchedProjectSnapshot,
     KworkProjectId,
@@ -37,6 +42,7 @@ class SyncKworkProject:
         notification: NotificationService,
         clock: Clock,
         uuid_provider: UUIDProvider,
+        actor_provider: ActorProvider,
     ) -> None:
         self._project_repo = project_repo
         self._user_repo = user_repo
@@ -44,8 +50,11 @@ class SyncKworkProject:
         self._notification = notification
         self._clock = clock
         self._uuid_provider = uuid_provider
+        self._actor_provider = actor_provider
 
     async def __call__(self, cmd: SyncKworkProjectCmd) -> UUID | None:
+        KworkProjectAccessPolicy.ensure_can_sync(actor=await self._actor_provider.get())
+
         current_project = await self._project_repo.get_by_external_id(
             external_id=cmd.fetched.external_id
         )
