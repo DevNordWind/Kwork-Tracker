@@ -4,8 +4,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
-from kworktracker.domain.entity.kwork import KworkProject
-from kworktracker.domain.value_object.kwork import KworkProjectId
+from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.value_object import KworkProjectId
 from kworktracker.infra.framework.sql_a.table.kwork import project_table
 
 

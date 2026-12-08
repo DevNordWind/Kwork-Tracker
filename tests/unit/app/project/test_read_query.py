@@ -7,7 +7,7 @@ from kworktracker.app.kwork.query.read import (
     ReadKworkProjectQuery,
     ReadKworkProjectQueryError,
 )
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.kwork.value_object import (
     KworkProjectExternalId,
     KworkProjectId,
 )

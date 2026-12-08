@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from typing import override
 
 from kworktracker.app.common.exception import ExternalServiceError
-from kworktracker.domain.value_object.kwork import FetchedProjectSnapshot
+from kworktracker.domain.kwork.value_object import FetchedProjectSnapshot
 
 
 class KworkProjectDataProviderError(ExternalServiceError):

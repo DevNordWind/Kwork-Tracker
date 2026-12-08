@@ -15,9 +15,7 @@ from kworktracker.app.kwork.port.data_provider import (
     RetryableKworkProjectDataProviderError,
 )
 from kworktracker.config.kwork import KworkConfig
-from kworktracker.domain.value_object.kwork import (
-    FetchedProjectSnapshot,
-)
+from kworktracker.domain.kwork.value_object import FetchedProjectSnapshot
 
 SYNC_PROJECT_TASK_NAME: Final[str] = "SYNC_PROJECT_TASK"
 FETCH_AND_EXECUTE_SYNCS_TASK_NAME: Final[str] = "FETCH_AND_EXECUTE_SYNCS"

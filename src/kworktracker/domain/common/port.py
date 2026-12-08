@@ -1,7 +1,14 @@
 from abc import abstractmethod
 from typing import Protocol
+from uuid import UUID
 
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+
+
+class UUIDProvider(Protocol):
+    @abstractmethod
+    def __call__(self) -> UUID:
+        raise NotImplementedError
 
 
 class Clock(Protocol):

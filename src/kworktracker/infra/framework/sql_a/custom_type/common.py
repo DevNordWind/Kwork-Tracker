@@ -4,7 +4,7 @@ from typing import override
 from sqlalchemy import Dialect, TypeDecorator
 from sqlalchemy.sql.sqltypes import DateTime
 
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
 
 
 class TzAwareDatetimeType(TypeDecorator[TzAwareDatetime]):

@@ -7,7 +7,7 @@ from kworktracker.app.kwork.query.read import (
     ReadKworkProject,
     ReadKworkProjectQuery,
 )
-from kworktracker.domain.exception.kwork import KworkProjectNotFoundError
+from kworktracker.domain.kwork.exception import KworkProjectNotFoundError
 from tests.factory.kwork import KworkProjectFactory
 
 

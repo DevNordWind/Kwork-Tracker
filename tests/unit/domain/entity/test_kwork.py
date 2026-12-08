@@ -1,7 +1,7 @@
 import pytest
 
-from kworktracker.domain.exception.common import DomainRuleViolationError
-from kworktracker.domain.exception.kwork import KworkProjectRuleViolationError
+from kworktracker.domain.common.exception import DomainRuleViolationError
+from kworktracker.domain.kwork.exception import KworkProjectRuleViolationError
 from tests.const import FIXED_AWARE_DT
 from tests.factory.kwork import (
     FetchedProjectSnapshotFactory,

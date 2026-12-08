@@ -1,9 +1,9 @@
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 
-from kworktracker.domain.entity.user import User
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.value_object.user import UserId
+from kworktracker.domain.user.entity import User
+from kworktracker.domain.user.enums import UserRole
+from kworktracker.domain.user.value_object import UserId
 
 
 class UserRepo(ABC):

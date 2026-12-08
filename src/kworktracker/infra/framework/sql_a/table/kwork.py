@@ -1,7 +1,7 @@
 from sqlalchemy import UUID, Column, Table
 from sqlalchemy.types import BigInteger
 
-from kworktracker.domain.entity.kwork import KworkProject
+from kworktracker.domain.kwork.entity import KworkProject
 from kworktracker.infra.framework.sql_a.custom_type import (
     KworkProjectSnapshotType,
     TzAwareDatetimeType,

@@ -4,8 +4,8 @@ from uuid import UUID
 from kworktracker.app.common.exception import InvalidValueError
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.port.reader import KworkProjectReader
-from kworktracker.domain.exception.kwork import KworkProjectNotFoundError
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.kwork.exception import KworkProjectNotFoundError
+from kworktracker.domain.kwork.value_object import (
     KworkProjectExternalId,
     KworkProjectId,
 )

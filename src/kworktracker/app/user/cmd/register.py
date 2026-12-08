@@ -3,8 +3,8 @@ from uuid import UUID
 
 from kworktracker.app.common.port import DatabaseSession
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.factory.user import UserFactory
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.user.factory import UserFactory
+from kworktracker.domain.user.value_object import TelegramId
 
 
 @dataclass(slots=True, frozen=True)

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.user.value_object import TelegramId
 
 
 class UserAdminsProvider(ABC):

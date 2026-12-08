@@ -8,13 +8,13 @@ from kworktracker.app.kwork.port.reader import KworkProjectReader
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.kwork.query.read import ReadKworkProject
 from kworktracker.config.kwork import KworkConfig
-from kworktracker.domain.factory.kwork import KworkProjectFactory
 from kworktracker.infra.kwork.provider.provider import (
     AioHTTPKworkProjectDataProvider,
     ProviderConfig,
 )
 from kworktracker.infra.kwork.reader import SqlAKworkProjectReader
 from kworktracker.infra.kwork.repo import SqlAKworkProjectRepo
+from tests.factory.kwork import KworkProjectFactory
 
 
 class KworkProjectDomainProvider(Provider):

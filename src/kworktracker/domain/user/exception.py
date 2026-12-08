@@ -1,17 +1,14 @@
 from typing import Final
 
-from kworktracker.domain.exception.common import (
+from kworktracker.domain.common.exception import (
     DomainConflictError,
-    DomainRuleViolationError,
-)
-from kworktracker.domain.value_object.user import UserId
-
-from .common import (
     DomainError,
+    DomainRuleViolationError,
     EntityNotFoundError,
 )
+from kworktracker.domain.user.value_object import UserId
 
-_ENTITY_KIND: Final[str] = "User"
+ENTITY_KIND: Final[str] = "User"
 
 
 class UserError(DomainError): ...
@@ -19,12 +16,12 @@ class UserError(DomainError): ...
 
 class UserNotFoundError(UserError, EntityNotFoundError):
     def __init__(self, ident: UserId) -> None:
-        super().__init__(ident=str(ident), entity_kind=_ENTITY_KIND)
+        super().__init__(ident=str(ident), entity_kind=ENTITY_KIND)
 
 
 class UserConflictError(UserError, DomainConflictError):
     def __init__(self, reason: str) -> None:
-        super().__init__(entity_kind=_ENTITY_KIND, reason=reason)
+        super().__init__(entity_kind=ENTITY_KIND, reason=reason)
 
 
 class UserAlreadyExistsError(UserConflictError):
@@ -34,4 +31,4 @@ class UserAlreadyExistsError(UserConflictError):
 
 class UserRuleViolationError(UserError, DomainRuleViolationError):
     def __init__(self, rule: str, action: str) -> None:
-        super().__init__(rule=rule, action=action, entity_kind=_ENTITY_KIND)
+        super().__init__(rule=rule, action=action, entity_kind=ENTITY_KIND)

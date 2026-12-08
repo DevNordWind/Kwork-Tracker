@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.port.reader import KworkProjectReader
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.kwork.value_object import (
     KworkProjectExternalId,
     KworkProjectId,
 )

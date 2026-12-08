@@ -1,13 +1,13 @@
 from dataclasses import dataclass, field
 from unittest.mock import NonCallableMagicMock, create_autospec
+from uuid import uuid7
 
 from kworktracker.app.common.port import DatabaseSession
 from kworktracker.app.common.port.notification import NotificationService
 from kworktracker.app.kwork.cmd.sync import SyncKworkProject
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.factory.kwork import KworkProjectFactory
-from kworktracker.domain.port.clock import Clock
+from kworktracker.domain.common.port import Clock, UUIDProvider
 from tests.const import FIXED_DATETIME
 from tests.stub import StubClock
 
@@ -20,26 +20,25 @@ def make_notification_mock() -> NonCallableMagicMock:
 
 
 @dataclass(slots=True)
-class RerfreshKworkProjectFactory:
+class SyncKworkProjectFactory:
     project_repo: KworkProjectRepo
-    project_factory: KworkProjectFactory
     user_repo: UserRepo
     session: DatabaseSession
     notification: NonCallableMagicMock = field(default_factory=make_notification_mock)
     clock: Clock = field(default=StubClock(now=FIXED_DATETIME))
+    uuid_provider: UUIDProvider = field(default=uuid7)
 
     def make(
         self,
         notification: NonCallableMagicMock | None = None,
         clock: Clock | None = None,
+        uuid_provider: UUIDProvider | None = None,
     ) -> SyncKworkProject:
-        self.project_factory._clock = clock or self.clock  # noqa: SLF001
-
         return SyncKworkProject(
             project_repo=self.project_repo,
-            project_factory=self.project_factory,
             user_repo=self.user_repo,
             session=self.session,
             notification=notification or self.notification,
             clock=clock or self.clock,
+            uuid_provider=uuid_provider or self.uuid_provider,
         )

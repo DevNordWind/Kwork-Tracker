@@ -3,13 +3,13 @@ from uuid import uuid7
 from polyfactory.factories import DataclassFactory
 from polyfactory.fields import Use
 
-from kworktracker.domain.entity.kwork import KworkProject
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.value_object import (
     FetchedProjectSnapshot,
     KworkProjectId,
     KworkProjectSnapshot,
 )
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
 from tests.const import FIXED_AWARE_DT
 
 

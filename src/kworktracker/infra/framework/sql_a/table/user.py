@@ -1,7 +1,7 @@
 from sqlalchemy import UUID, BigInteger, Column, Enum, Table
 
-from kworktracker.domain.entity.user import User
-from kworktracker.domain.enums.user import UserRole
+from kworktracker.domain.user.entity import User
+from kworktracker.domain.user.enums import UserRole
 from kworktracker.infra.framework.sql_a.custom_type import (
     TzAwareDatetimeType,
 )

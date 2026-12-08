@@ -2,11 +2,9 @@ from collections.abc import Mapping
 from types import MappingProxyType
 
 from kworktracker.app.common.exception import AppError
-from kworktracker.domain.exception.common import DomainError
-from kworktracker.domain.exception.kwork import (
-    KworkProjectAlreadyExistsErrorError,
-)
-from kworktracker.domain.exception.user import UserAlreadyExistsError
+from kworktracker.domain.common.exception import DomainError
+from kworktracker.domain.kwork.exception import KworkProjectAlreadyExistsErrorError
+from kworktracker.domain.user.exception import UserAlreadyExistsError
 
 
 class IntegrityErrorMapper:

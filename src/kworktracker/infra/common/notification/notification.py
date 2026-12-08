@@ -10,7 +10,7 @@ from taskiq import AsyncBroker
 from kworktracker.app.common.port import NotificationService
 from kworktracker.app.common.port.notification import Notification
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.value_object.user import TelegramId, UserId
+from kworktracker.domain.user.value_object import TelegramId, UserId
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
 from kworktracker.presentation.port.text import Text
 from kworktracker.presentation.taskiq.notification import (

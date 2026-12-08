@@ -2,8 +2,8 @@ import pytest
 
 from kworktracker.app.user.cmd.register import RegisterUser, RegisterUserCmd
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.exception.user import UserAlreadyExistsError
-from kworktracker.domain.value_object.user import TelegramId, UserId
+from kworktracker.domain.user.exception import UserAlreadyExistsError
+from kworktracker.domain.user.value_object import TelegramId, UserId
 from tests.factory.user import UserFactory
 
 

@@ -1,13 +1,13 @@
-from kworktracker.domain.exception.kwork import KworkProjectRuleViolationError
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.common.entity import Entity
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+
+from .exception import KworkProjectRuleViolationError
+from .value_object import (
     FetchedProjectSnapshot,
     KworkProjectExternalId,
     KworkProjectId,
     KworkProjectSnapshot,
 )
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
-
-from .common import Entity
 
 
 class KworkProject(Entity[KworkProjectId]):

@@ -5,7 +5,7 @@ from aiogram.types import TelegramObject, User
 from dishka import FromDishka
 from dishka.integrations.aiogram import inject
 
-from kworktracker.domain.port.user import UserAdminsProvider
+from kworktracker.domain.user.port import UserAdminsProvider
 
 
 class IsAdminFilter(Filter):

@@ -1,10 +1,10 @@
 import random
 from uuid import uuid7
 
-from kworktracker.domain.entity.user import User
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
-from kworktracker.domain.value_object.user import TelegramId, UserId
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+from kworktracker.domain.user.entity import User
+from kworktracker.domain.user.enums import UserRole
+from kworktracker.domain.user.value_object import TelegramId, UserId
 from tests.const import FIXED_AWARE_DT
 
 

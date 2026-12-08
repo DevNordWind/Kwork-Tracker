@@ -1,7 +1,6 @@
 import pytest
 
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.port.uuid_provider import UUIDProvider
+from kworktracker.domain.common.port import Clock, UUIDProvider
 from tests.unit.factory.const import TELEGRAM_ID
 from tests.unit.factory.fake import FakeUserAdminsProvider, UserFactoryBuilder
 

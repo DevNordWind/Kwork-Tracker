@@ -10,7 +10,7 @@ from taskiq import InMemoryBroker
 
 from kworktracker.app.common.port.notification import Notification
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.user.value_object import TelegramId
 from kworktracker.infra.common.notification.notification import (
     TaskIqTelegramNotification,
 )

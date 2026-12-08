@@ -1,8 +1,8 @@
 from typing import override
 
 from kworktracker.config.bot import BotConfig
-from kworktracker.domain.port.user import UserAdminsProvider
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.user.port import UserAdminsProvider
+from kworktracker.domain.user.value_object import TelegramId
 
 
 class ConfigAdminsProvider(UserAdminsProvider):

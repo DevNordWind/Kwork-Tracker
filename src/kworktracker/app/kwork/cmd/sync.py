@@ -7,10 +7,13 @@ from kworktracker.app.common.port import DatabaseSession, NotificationService
 from kworktracker.app.common.port.notification import Notification
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.factory.kwork import KworkProjectFactory
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.value_object.kwork import FetchedProjectSnapshot
+from kworktracker.domain.common.port import Clock, UUIDProvider
+from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.value_object import (
+    FetchedProjectSnapshot,
+    KworkProjectId,
+)
+from kworktracker.domain.user.enums import UserRole
 
 NOTIFICATION_FRESHNESS: Final[timedelta] = timedelta(minutes=5)
 
@@ -29,18 +32,18 @@ class SyncKworkProject:
     def __init__(
         self,
         project_repo: KworkProjectRepo,
-        project_factory: KworkProjectFactory,
         user_repo: UserRepo,
         session: DatabaseSession,
         notification: NotificationService,
         clock: Clock,
+        uuid_provider: UUIDProvider,
     ) -> None:
         self._project_repo = project_repo
-        self._project_factory = project_factory
         self._user_repo = user_repo
         self._session = session
         self._notification = notification
         self._clock = clock
+        self._uuid_provider = uuid_provider
 
     async def __call__(self, cmd: SyncKworkProjectCmd) -> UUID | None:
         current_project = await self._project_repo.get_by_external_id(
@@ -52,7 +55,11 @@ class SyncKworkProject:
             await self._session.commit()
             return None
 
-        new_project = self._project_factory.make(fetched=cmd.fetched)
+        new_project = KworkProject.make(
+            project_id=KworkProjectId(self._uuid_provider()),
+            fetched=cmd.fetched,
+            created_at=self._clock.now(),
+        )
         new_project_id = new_project.id
         await self._project_repo.add(project=new_project)
         await self._session.commit()

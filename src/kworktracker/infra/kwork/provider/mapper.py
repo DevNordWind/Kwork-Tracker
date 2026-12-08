@@ -17,12 +17,12 @@ from kworktracker.app.kwork.port.data_provider import (
     NonRetryableKworkProjectDataProviderError,
     RetryableKworkProjectDataProviderError,
 )
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+from kworktracker.domain.kwork.value_object import (
     FetchedProjectSnapshot,
     KworkProjectExternalId,
     KworkProjectSnapshot,
 )
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
 
 
 def _require[T](value: T | None, field: str) -> T:

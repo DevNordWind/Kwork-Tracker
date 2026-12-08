@@ -4,8 +4,8 @@ from typing import Any, override
 from sqlalchemy import Dialect, Text, TypeDecorator
 from sqlalchemy.dialects.postgresql import JSONB
 
-from kworktracker.domain.value_object.kwork import KworkProjectSnapshot
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+from kworktracker.domain.kwork.value_object import KworkProjectSnapshot
 
 
 class KworkProjectSnapshotType(TypeDecorator[KworkProjectSnapshot]):

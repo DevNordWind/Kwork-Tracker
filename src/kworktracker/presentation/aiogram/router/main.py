@@ -9,7 +9,7 @@ from dishka import FromDishka
 from dishka.integrations.aiogram import inject
 
 from kworktracker.app.user.cmd.register import RegisterUser, RegisterUserCmd
-from kworktracker.domain.exception.user import UserAlreadyExistsError
+from kworktracker.domain.user.exception import UserAlreadyExistsError
 from kworktracker.presentation.port.text import Text
 
 

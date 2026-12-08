@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Literal
 
-from kworktracker.domain.exception.tz_aware_dt import NaiveDatetimeError
+from .exception import NaiveDatetimeError
 
 
 @dataclass(slots=True, frozen=True, order=True)

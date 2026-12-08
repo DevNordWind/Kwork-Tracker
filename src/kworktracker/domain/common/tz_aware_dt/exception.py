@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from .common import ValueObjectError
+from kworktracker.domain.common.exception import ValueObjectError
 
 
 class NaiveDatetimeError(ValueObjectError):

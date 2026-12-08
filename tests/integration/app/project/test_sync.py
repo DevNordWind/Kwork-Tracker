@@ -7,7 +7,7 @@ from kworktracker.app.kwork.cmd.sync import (
 )
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
 from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.kwork.value_object import (
     FetchedProjectSnapshot,
     KworkProjectId,
 )
@@ -20,13 +20,13 @@ from tests.factory.kwork import (
 from tests.factory.user import UserFactory
 from tests.stub import StubClock
 
-from .factory import RerfreshKworkProjectFactory
+from .factory import SyncKworkProjectFactory
 
 
 class TestSyncKworkProjectHappyPath:
     async def test_creates_new_project_and_send_notifications(
         self,
-        refresh_factory: RerfreshKworkProjectFactory,
+        sync_factory: SyncKworkProjectFactory,
         user_repo: UserRepo,
         session: DatabaseSession,
         project_repo: KworkProjectRepo,
@@ -37,7 +37,7 @@ class TestSyncKworkProjectHappyPath:
         await session.commit()
 
         fetched: FetchedProjectSnapshot = FetchedProjectSnapshotFactory.build()
-        sut = refresh_factory.make()
+        sut = sync_factory.make()
 
         # Act
         project_id = await sut(SyncKworkProjectCmd(fetched=fetched))
@@ -51,11 +51,11 @@ class TestSyncKworkProjectHappyPath:
         assert refreshed_project.snapshot == fetched.snapshot
         assert refreshed_project.created_at == FIXED_AWARE_DT
 
-        refresh_factory.notification.send_many.assert_called_once()
+        sync_factory.notification.send_many.assert_called_once()
 
     async def test_creates_new_project_and_does_not_send_notifications_on_old_data(
         self,
-        refresh_factory: RerfreshKworkProjectFactory,
+        sync_factory: SyncKworkProjectFactory,
         user_repo: UserRepo,
         session: DatabaseSession,
         project_repo: KworkProjectRepo,
@@ -69,7 +69,7 @@ class TestSyncKworkProjectHappyPath:
         now = FIXED_AWARE_DT.with_offset(
             offset=NOTIFICATION_FRESHNESS + timedelta(minutes=1)
         )
-        sut = refresh_factory.make(clock=StubClock(now=now.value))
+        sut = sync_factory.make(clock=StubClock(now=now.value))
 
         # Act
         project_id = await sut(SyncKworkProjectCmd(fetched=fetched))
@@ -83,11 +83,11 @@ class TestSyncKworkProjectHappyPath:
         assert refreshed_project.snapshot == fetched.snapshot
         assert refreshed_project.created_at == now
 
-        refresh_factory.notification.send_many.assert_not_called()
+        sync_factory.notification.send_many.assert_not_called()
 
     async def test_just_sync_data_if_project_already_exists(
         self,
-        refresh_factory: RerfreshKworkProjectFactory,
+        sync_factory: SyncKworkProjectFactory,
         user_repo: UserRepo,
         session: DatabaseSession,
         project_repo: KworkProjectRepo,
@@ -111,7 +111,7 @@ class TestSyncKworkProjectHappyPath:
         now = FIXED_AWARE_DT.with_offset(
             offset=NOTIFICATION_FRESHNESS + timedelta(minutes=1)
         )
-        sut = refresh_factory.make(clock=StubClock(now=now.value))
+        sut = sync_factory.make(clock=StubClock(now=now.value))
 
         # Act
         project_id = await sut(SyncKworkProjectCmd(fetched=new_fetched))
@@ -125,4 +125,4 @@ class TestSyncKworkProjectHappyPath:
         assert refreshed_project.snapshot == new_fetched.snapshot
         assert refreshed_project.refreshed_at == now
 
-        refresh_factory.notification.send_many.assert_not_called()
+        sync_factory.notification.send_many.assert_not_called()

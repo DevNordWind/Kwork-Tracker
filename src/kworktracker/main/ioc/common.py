@@ -4,8 +4,7 @@ from dishka import AsyncContainer, Provider, Scope, provide
 from taskiq import AsyncBroker
 
 from kworktracker.app.common.port import DatabaseSession, NotificationService
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.port.uuid_provider import UUIDProvider
+from kworktracker.domain.common.port import Clock, UUIDProvider
 from kworktracker.infra.common.clock import SystemClock
 from kworktracker.infra.common.notification import TaskIqTelegramNotification
 from kworktracker.infra.common.notification.normalizer import TextNormalizer

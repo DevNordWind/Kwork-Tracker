@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from kworktracker.domain.entity.common import Entity
+from kworktracker.domain.common.entity import Entity
 
 
 class _DummyEntity(Entity[str]): ...

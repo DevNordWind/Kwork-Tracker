@@ -1,7 +1,8 @@
-from kworktracker.domain.entity.common import Entity
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
-from kworktracker.domain.value_object.user import TelegramId, UserId
+from kworktracker.domain.common.entity import Entity
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+
+from .enums import UserRole
+from .value_object import TelegramId, UserId
 
 
 class User(Entity[UserId]):

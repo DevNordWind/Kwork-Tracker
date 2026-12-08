@@ -7,9 +7,7 @@ from kwork.schema import WantWorker
 from kworktracker.app.kwork.port.data_provider import (
     KworkProjectDataProvider,
 )
-from kworktracker.domain.value_object.kwork import (
-    FetchedProjectSnapshot,
-)
+from kworktracker.domain.kwork.value_object import FetchedProjectSnapshot
 from kworktracker.infra.kwork.provider.mapper import ProjectDataMapper, map_kwork_error
 
 

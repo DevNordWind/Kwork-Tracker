@@ -1,9 +1,9 @@
-from kworktracker.domain.entity.user import User
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.port.user import UserAdminsProvider
-from kworktracker.domain.port.uuid_provider import UUIDProvider
-from kworktracker.domain.value_object.user import TelegramId, UserId
+from kworktracker.domain.common.port import Clock, UUIDProvider
+
+from .entity import User
+from .enums import UserRole
+from .port import UserAdminsProvider
+from .value_object import TelegramId, UserId
 
 
 class UserFactory:

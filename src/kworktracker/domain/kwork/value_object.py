@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import NewType
 from uuid import UUID
 
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
 
 KworkProjectId = NewType("KworkProjectId", UUID)
 KworkProjectExternalId = NewType("KworkProjectExternalId", int)

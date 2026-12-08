@@ -1,8 +1,8 @@
 from datetime import UTC, datetime
 from typing import override
 
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
+from kworktracker.domain.common.port import Clock
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
 
 
 class SystemClock(Clock):

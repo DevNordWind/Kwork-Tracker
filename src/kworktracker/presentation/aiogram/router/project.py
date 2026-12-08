@@ -12,7 +12,7 @@ from dishka.integrations.aiogram import inject
 
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.query.read import ReadKworkProject, ReadKworkProjectQuery
-from kworktracker.domain.exception.kwork import KworkProjectNotFoundError
+from kworktracker.domain.kwork.exception import KworkProjectNotFoundError
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.project.renderer import RefreshCb
 from kworktracker.presentation.aiogram.kb import ProjectMsgKeyboard

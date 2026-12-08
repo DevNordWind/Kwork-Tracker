@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
-from kworktracker.domain.entity.kwork import KworkProject
-from kworktracker.domain.value_object.kwork import (
+from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.value_object import (
     KworkProjectExternalId,
     KworkProjectId,
 )
