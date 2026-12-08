@@ -42,16 +42,20 @@ class KworkProject(Entity[KworkProjectId]):
         )
 
     @property
+    def external_id(self) -> KworkProjectExternalId:
+        return self._external_id
+
+    @property
+    def snapshot(self) -> KworkProjectSnapshot:
+        return self._snapshot
+
+    @property
     def created_at(self) -> TzAwareDatetime:
         return self._created_at
 
     @property
     def refreshed_at(self) -> TzAwareDatetime | None:
         return self._refreshed_at
-
-    @property
-    def snapshot(self) -> KworkProjectSnapshot:
-        return self._snapshot
 
     def sync(self, fetched: FetchedProjectSnapshot, now: TzAwareDatetime) -> None:
         if self._external_id != fetched.external_id:

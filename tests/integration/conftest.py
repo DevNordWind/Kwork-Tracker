@@ -25,6 +25,7 @@ from tests.integration.ioc import (
     TestKworkProjectAdaptersProvider,
     TestSqlAlchemyProvider,
 )
+from tests.integration.ioc.kwork import TestKworkProjectHandlersProvider
 
 
 @pytest.fixture(scope="session")
@@ -75,6 +76,7 @@ async def container(
         TestKworkProjectAdaptersProvider(),
         KworkProjectDomainProvider(),
         TestCommonAdaptersProvider(),
+        TestKworkProjectHandlersProvider(),
         ConfigProvider(),
         UserAdaptersProvider(),
         UserDomainProvider(),

@@ -1,4 +1,5 @@
 from dishka import Provider, Scope, provide, provide_all
+from dishka.dependency_source.composite import CompositeDependencySource
 from kwork import Kwork
 
 from kworktracker.app.kwork.cmd.refresh import RefreshKworkProject
@@ -33,7 +34,9 @@ class KworkProjectAdaptersProvider(Provider):
     scope = Scope.REQUEST
 
     repo = provide(SqlAKworkProjectRepo, provides=KworkProjectRepo)
-    reader = provide(SqlAKworkProjectReader, provides=KworkProjectReader)
+    reader: CompositeDependencySource = provide(
+        SqlAKworkProjectReader, provides=KworkProjectReader
+    )
 
     @provide(scope=Scope.APP)
     async def project_data_provider(
