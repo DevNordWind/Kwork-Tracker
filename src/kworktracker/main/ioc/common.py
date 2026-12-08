@@ -12,7 +12,7 @@ from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
 from kworktracker.infra.common.notification.setup import setup_registry
 from kworktracker.infra.common.session import SqlADatabaseSession
-from kworktracker.presentation.aiogram.port.text import Text
+from kworktracker.presentation.port.text import Text
 
 
 class CommonAdaptersProvider(Provider):

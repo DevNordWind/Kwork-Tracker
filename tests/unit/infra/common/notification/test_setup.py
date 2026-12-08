@@ -13,7 +13,7 @@ from kworktracker.infra.common.notification.renderer.registry import RendererReg
 
 # adjust the path to the actual module where setup_registry lives
 from kworktracker.infra.common.notification.setup import setup_registry
-from kworktracker.presentation.aiogram.port.text import Text
+from kworktracker.presentation.port.text import Text
 
 
 def _import_all_submodules(package: Any) -> None:  # noqa: ANN401

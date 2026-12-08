@@ -1,7 +1,7 @@
 from dishka import Provider, Scope, provide
 
 from kworktracker.infra.presentation.text import FluentTranslatorHub
-from kworktracker.presentation.aiogram.port.text import Text, TranslatorHub
+from kworktracker.presentation.port.text import Text, TranslatorHub
 
 
 class TextProvider(Provider):

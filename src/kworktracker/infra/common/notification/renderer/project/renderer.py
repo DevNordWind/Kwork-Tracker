@@ -1,18 +1,26 @@
 from html import escape
 from typing import override
 
+from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from kworktracker.app.kwork.cmd.refresh import NewProjectNotification
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
-from kworktracker.presentation.aiogram.port.text import Text
+from kworktracker.infra.common.notification.renderer.abc import (
+    RenderedMessage,
+    Renderer,
+)
+from kworktracker.presentation.port.text import Text
 
-from .abc import RenderedMessage, Renderer
+
+class RefreshCb(CallbackData, prefix="R_P"):
+    external_id: int
 
 
 class NewProjectRenderer(Renderer[NewProjectNotification]):
     I18N_KEY = "fetched-new-project-notification"
     BUTTON_I18N_KEY = "fetched-new-project-notification.btn"
+    REFRESH_BUTTON_I18N_KEY = "fetched-new-project-notification.refresh-btn"
     MAX_DESCRIPTION_LENGTH = 2500
 
     def __init__(self, text: Text, normalizer: TextNormalizer) -> None:
@@ -41,7 +49,17 @@ class NewProjectRenderer(Renderer[NewProjectNotification]):
                         InlineKeyboardButton(
                             text=self._text(self.BUTTON_I18N_KEY), url=p.link
                         ),
-                    ]
+                    ],
+                    [
+                        InlineKeyboardButton(
+                            text=self._text(
+                                self.REFRESH_BUTTON_I18N_KEY,
+                            ),
+                            callback_data=RefreshCb(
+                                external_id=notification.project.external_id
+                            ).pack(),
+                        ),
+                    ],
                 ]
             ),
         )

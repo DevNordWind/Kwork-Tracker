@@ -1,7 +1,7 @@
 from kworktracker.app.kwork.cmd.refresh import NewProjectNotification
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.project import NewProjectRenderer
-from kworktracker.presentation.aiogram.port.text import Text
+from kworktracker.presentation.port.text import Text
 
 from .renderer.registry import RendererRegistry
 

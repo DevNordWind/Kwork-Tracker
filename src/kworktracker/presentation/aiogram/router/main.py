@@ -2,13 +2,15 @@ from contextlib import suppress
 
 from aiogram import Router
 from aiogram.filters import CommandStart
-from aiogram.types import Message
+from aiogram.types import (
+    Message,
+)
 from dishka import FromDishka
 from dishka.integrations.aiogram import inject
 
 from kworktracker.app.user.cmd.register import RegisterUser, RegisterUserCmd
 from kworktracker.domain.exception.user import UserAlreadyExistsError
-from kworktracker.presentation.aiogram.port.text import Text
+from kworktracker.presentation.port.text import Text
 
 
 def make_main_router() -> Router:

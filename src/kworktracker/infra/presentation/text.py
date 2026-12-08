@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fluent_compiler.bundle import FluentBundle  # type: ignore[import-untyped]
 
-from kworktracker.presentation.aiogram.port.text import Text, TranslatorHub
+from kworktracker.presentation.port.text import Text, TranslatorHub
 
 NeedStringify = None | bool | UUID
 

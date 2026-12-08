@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from aiogram.types import InlineKeyboardMarkup
 
 from kworktracker.app.common.port.notification import Notification
-from kworktracker.presentation.aiogram.port.text import Text
+from kworktracker.presentation.port.text import Text
 
 
 class NoRendererError(LookupError): ...
