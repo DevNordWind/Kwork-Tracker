@@ -21,17 +21,11 @@ class RetryableKworkProjectDataProviderError(
 ):
     """Temporary provider error."""
 
-    def __init__(self, reason: str) -> None:
-        super().__init__(reason)
-
 
 class NonRetryableKworkProjectDataProviderError(
     KworkProjectDataProviderError,
 ):
     """Permanent provider error."""
-
-    def __init__(self, reason: str) -> None:
-        super().__init__(reason)
 
 
 class KworkProjectDataProvider(ABC):

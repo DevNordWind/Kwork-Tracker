@@ -1,9 +1,20 @@
+import asyncio
 from datetime import UTC, datetime
+from http import HTTPStatus
 
+import aiohttp
+from kwork.exceptions import (
+    KworkBotException,
+    KworkException,
+    KworkHTTPException,
+    KworkRetryExceeded,
+)
 from kwork.schema import WantWorker
 
 from kworktracker.app.kwork.port.data_provider import (
+    KworkProjectDataProviderError,
     NonRetryableKworkProjectDataProviderError,
+    RetryableKworkProjectDataProviderError,
 )
 from kworktracker.domain.value_object.kwork import (
     FetchedProjectSnapshot,
@@ -48,3 +59,48 @@ class ProjectDataMapper:
                 offers=_require(src.offers, "offers"),
             ),
         )
+
+
+_RETRYABLE_STATUSES: frozenset[int] = frozenset(
+    {
+        HTTPStatus.REQUEST_TIMEOUT,  # 408
+        HTTPStatus.TOO_EARLY,  # 425
+        HTTPStatus.TOO_MANY_REQUESTS,  # 429
+        HTTPStatus.INTERNAL_SERVER_ERROR,  # 500
+        HTTPStatus.BAD_GATEWAY,  # 502
+        HTTPStatus.SERVICE_UNAVAILABLE,  # 503
+        HTTPStatus.GATEWAY_TIMEOUT,  # 504
+    }
+)
+
+
+def map_kwork_error(e: Exception) -> KworkProjectDataProviderError:  # noqa: PLR0911
+    match e:
+        case KworkHTTPException(status=int(status)) if status in _RETRYABLE_STATUSES:
+            return RetryableKworkProjectDataProviderError(
+                reason=f"Kwork HTTP {status} on {e.method} {e.endpoint}"
+            )
+        case KworkHTTPException(status=int(status)):
+            return NonRetryableKworkProjectDataProviderError(
+                reason=f"Kwork HTTP {status} on {e.method} {e.endpoint}"
+            )
+        case KworkHTTPException():
+            return RetryableKworkProjectDataProviderError(
+                reason=f"Invalid response from Kwork on {e.method} {e.endpoint}"
+            )
+        case KworkRetryExceeded():
+            return RetryableKworkProjectDataProviderError(
+                reason=f"Kwork client retries exhausted after {e.attempts} attempts"
+            )
+        case aiohttp.ClientError() | asyncio.TimeoutError():
+            return RetryableKworkProjectDataProviderError(
+                reason=f"Network error while calling Kwork: {type(e).__name__}"
+            )
+        case KworkBotException() | KworkException():
+            return NonRetryableKworkProjectDataProviderError(
+                reason=f"Kwork client error: {type(e).__name__}"
+            )
+        case _:
+            return NonRetryableKworkProjectDataProviderError(
+                reason=f"Unexpected error: {type(e).__name__}"
+            )

@@ -5,12 +5,11 @@ from kwork import Kwork
 
 from kworktracker.app.kwork.port.data_provider import (
     KworkProjectDataProvider,
-    NonRetryableKworkProjectDataProviderError,
 )
 from kworktracker.domain.value_object.kwork import (
     FetchedProjectSnapshot,
 )
-from kworktracker.infra.kwork.provider.mapper import ProjectDataMapper
+from kworktracker.infra.kwork.provider.mapper import ProjectDataMapper, map_kwork_error
 
 
 @dataclass(slots=True, frozen=True)
@@ -40,8 +39,6 @@ class AioHTTPKworkProjectDataProvider(KworkProjectDataProvider):
                 categories_ids=self._config.category_ids, page=1
             )
         except Exception as e:
-            raise NonRetryableKworkProjectDataProviderError(
-                reason="Error"
-            ) from e  # TODO: Implement errors mapping  # noqa: FIX002, TD002, TD003
+            raise map_kwork_error(e) from e
 
         return [self._mapper.map(src=project) for project in projects]
