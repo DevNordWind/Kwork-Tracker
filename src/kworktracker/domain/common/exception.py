@@ -28,6 +28,11 @@ class DomainConflictError(DomainError):
         return f"{self.entity_kind} conflict: {self.reason}"
 
 
+class AlreadyExistsError(DomainConflictError):
+    def __init__(self, entity_kind: str) -> None:
+        super().__init__(reason="Already exits", entity_kind=entity_kind)
+
+
 class DomainPermissionDeniedError(DomainError):
     def __init__(
         self,

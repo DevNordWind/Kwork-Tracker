@@ -1,7 +1,7 @@
 from typing import Final
 
 from kworktracker.domain.common.exception import (
-    DomainConflictError,
+    AlreadyExistsError,
     DomainError,
     DomainRuleViolationError,
     EntityNotFoundError,
@@ -19,14 +19,9 @@ class UserNotFoundError(UserError, EntityNotFoundError):
         super().__init__(ident=str(ident), entity_kind=ENTITY_KIND)
 
 
-class UserConflictError(UserError, DomainConflictError):
-    def __init__(self, reason: str) -> None:
-        super().__init__(entity_kind=ENTITY_KIND, reason=reason)
-
-
-class UserAlreadyExistsError(UserConflictError):
+class UserAlreadyExistsError(AlreadyExistsError):
     def __init__(self) -> None:
-        super().__init__(reason="Already exists")
+        super().__init__(entity_kind=ENTITY_KIND)
 
 
 class UserRuleViolationError(UserError, DomainRuleViolationError):

@@ -4,9 +4,6 @@ start-message =
     <blockquote>⚡️ Как только появится новый проект - ты будешь в курсе</blockquote>
     .btn = Перейти
 
-error = <b>🤯 Упс, произошла ошибка!</b>
-    .call = 🤯 Упс, произошла ошибка!
-
 refreshed-project-refreshed-at =
     <blockquote>⏳ Обновлён: { DATETIME($refreshed_at, dateStyle: "short", timeStyle: "medium") }</blockquote>
 
@@ -25,7 +22,6 @@ refreshed-project =
             └ Желаемый: { $desired_budget }₽
     }
     <blockquote expandable>{ $description }</blockquote>
-    .not-found-call = ❌ Проект не найден
 
 fetched-new-project-notification =
     <b>💼 Обнаружен новый проект: <i>«{ $name }»</i></b>

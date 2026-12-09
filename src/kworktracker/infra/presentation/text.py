@@ -28,6 +28,10 @@ class FluentText(Text):
             logger.error(errors)
         return result  # type: ignore[no-any-return]
 
+    @override
+    def is_key_exist(self, key: str) -> bool:
+        return key in self.bundle._compiled_messages  # noqa: SLF001
+
     @staticmethod
     def _handle_kwargs(kwargs: dict[str, Any]) -> dict[str, str]:
         return {

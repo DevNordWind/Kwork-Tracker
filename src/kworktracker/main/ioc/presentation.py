@@ -11,6 +11,7 @@ from kworktracker.infra.presentation.text import FluentTranslatorHub
 from kworktracker.presentation.aiogram.adapter.actor_provider import (
     AiogramActorProvider,
 )
+from kworktracker.presentation.aiogram.error_translator import ErrorTranslator
 from kworktracker.presentation.port.text import Text, TranslatorHub
 from kworktracker.presentation.taskiq.adapter.actor_provider import TaskIqActorProvider
 
@@ -41,6 +42,10 @@ class AiogramAdaptersProvider(DishkaAiogramProvider):
     @provide
     async def actor_provider(self, actor: UserActor) -> ActorProvider:
         return AiogramActorProvider(actor=actor)
+
+    @provide(scope=Scope.APP)
+    async def error_translator(self, text: Text) -> ErrorTranslator:
+        return ErrorTranslator(text=text)
 
 
 class TaskIqAdaptersProvider(Provider):

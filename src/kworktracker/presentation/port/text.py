@@ -6,6 +6,10 @@ class Text(ABC):
     def __call__(self, key: str, **kwargs: object) -> str:
         raise NotImplementedError
 
+    @abstractmethod
+    def is_key_exist(self, key: str) -> bool:
+        raise NotADirectoryError
+
 
 class TranslatorHub(ABC):
     @abstractmethod

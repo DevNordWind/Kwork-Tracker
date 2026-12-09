@@ -12,7 +12,6 @@ from dishka.integrations.aiogram import inject
 
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.query.read import ReadKworkProject, ReadKworkProjectQuery
-from kworktracker.domain.kwork.exception import KworkProjectNotFoundError
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.project.renderer import RefreshCb
 from kworktracker.presentation.aiogram.kb import ProjectMsgKeyboard
@@ -28,17 +27,12 @@ def make_project_router() -> Router:
         callback: CallbackQuery,
         callback_data: RefreshCb,
         t: FromDishka[Text],
-        handler: FromDishka[ReadKworkProject],
+        query_handler: FromDishka[ReadKworkProject],
         normalize: FromDishka[TextNormalizer],
     ) -> Message | bool | None:
-        try:
-            refreshed = await handler(
-                ReadKworkProjectQuery(external_id=callback_data.external_id)
-            )
-        except KworkProjectNotFoundError:
-            return await callback.answer(
-                text=t("refreshed-project.not-found-call"), show_alert=True
-            )
+        refreshed = await query_handler(
+            ReadKworkProjectQuery(external_id=callback_data.external_id)
+        )
 
         text: str = _render_refreshed_project(
             t=t, normalize=normalize, refreshed=refreshed
