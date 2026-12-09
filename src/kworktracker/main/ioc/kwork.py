@@ -2,6 +2,7 @@ from dishka import Provider, Scope, provide, provide_all
 from dishka.dependency_source.composite import CompositeDependencySource
 from kwork import Kwork
 
+from kworktracker.app.kwork.cmd.refresh import RefreshKworkProject
 from kworktracker.app.kwork.cmd.sync import SyncKworkProject
 from kworktracker.app.kwork.port.data_provider import KworkProjectDataProvider
 from kworktracker.app.kwork.port.reader import KworkProjectReader
@@ -23,7 +24,7 @@ class KworkProjectDomainProvider(Provider):
 class KworkProjectHandlersProvider(Provider):
     scope = Scope.REQUEST
 
-    handlers = provide_all(SyncKworkProject)
+    handlers = provide_all(SyncKworkProject, RefreshKworkProject)
     queries = provide_all(ReadKworkProject)
 
 

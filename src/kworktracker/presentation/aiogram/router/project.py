@@ -10,6 +10,10 @@ from aiogram.types import (
 from dishka import FromDishka
 from dishka.integrations.aiogram import inject
 
+from kworktracker.app.kwork.cmd.refresh import (
+    RefreshKworkProject,
+    RefreshKworkProjectCmd,
+)
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.query.read import ReadKworkProject, ReadKworkProjectQuery
 from kworktracker.infra.common.notification.normalizer import TextNormalizer
@@ -27,10 +31,15 @@ def make_project_router() -> Router:
         callback: CallbackQuery,
         callback_data: RefreshCb,
         t: FromDishka[Text],
-        query_handler: FromDishka[ReadKworkProject],
+        read_handler: FromDishka[ReadKworkProject],
+        refresh_handler: FromDishka[RefreshKworkProject],
         normalize: FromDishka[TextNormalizer],
     ) -> Message | bool | None:
-        refreshed = await query_handler(
+        await refresh_handler(
+            RefreshKworkProjectCmd(external_id=callback_data.external_id)
+        )
+
+        refreshed = await read_handler(
             ReadKworkProjectQuery(external_id=callback_data.external_id)
         )
 
