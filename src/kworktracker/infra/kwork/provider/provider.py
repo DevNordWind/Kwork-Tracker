@@ -46,7 +46,7 @@ class AioHTTPKworkProjectDataProvider(KworkProjectDataProvider):
     async def fetch(self, project_id: int) -> FetchedProjectSnapshot:
         try:
             data = await self._kwork.request(
-                method="POST", endpoint="project", id=project_id
+                method="POST", endpoint="project", use_token=True, id=project_id
             )
             project = WantWorker(**data["response"])
         except Exception as e:
