@@ -14,6 +14,7 @@ from dishka import FromDishka
 from dishka.integrations.taskiq import inject
 from taskiq import AsyncBroker
 
+from kworktracker.app.kwork.cmd.mark_bot_banned import MarkBotBanned, MarkBotBannedCmd
 from kworktracker.infra.common.notification.notification import (
     SEND_NOTIFICATION_TASK_NAME,
 )
@@ -44,6 +45,7 @@ def register_notification_tasks(broker: AsyncBroker) -> None:
         text: str,
         markup: InlineKeyboardMarkup | None,
         bot: FromDishka[Bot],
+        handler: FromDishka[MarkBotBanned],
     ) -> None:
         try:
             try:
@@ -55,3 +57,4 @@ def register_notification_tasks(broker: AsyncBroker) -> None:
                 await bot.send_message(chat_id=chat_id, text=text, reply_markup=markup)
         except TelegramForbiddenError:
             logger.warning("Chat %s is unavailable, dropping notification", chat_id)
+            await handler(MarkBotBannedCmd(telegram_id=chat_id))

@@ -161,7 +161,9 @@ class TestTaskIqTelegramNotificationSendMany:
 
         await sut.send_many(user_ids=user_ids, notification=DummyNotification())
 
-        user_repo.get_by_ids.assert_awaited_once_with(user_ids=user_ids)
+        user_repo.get_by_ids.assert_awaited_once_with(
+            user_ids=user_ids, is_bot_banned=False
+        )
 
     async def test_renders_notification_once_for_all_users(
         self,
@@ -232,4 +234,6 @@ class TestTaskIqTelegramNotificationSend:
         await sut.send(user_id=user.id, notification=DummyNotification())
 
         assert sent.calls == [(42, RENDERED.text, MARKUP)]
-        user_repo.get_by_ids.assert_awaited_once_with(user_ids=[user.id])
+        user_repo.get_by_ids.assert_awaited_once_with(
+            user_ids=[user.id], is_bot_banned=False
+        )
