@@ -1,7 +1,7 @@
 from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from kworktracker.presentation.port.text import Text
+from kworktracker.presentation.aiogram.port import Text
 
 
 class RefreshCb(CallbackData, prefix="R_P"):

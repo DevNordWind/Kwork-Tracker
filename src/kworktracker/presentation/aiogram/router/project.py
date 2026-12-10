@@ -17,9 +17,9 @@ from kworktracker.app.kwork.cmd.refresh import (
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.query.read import ReadKworkProject, ReadKworkProjectQuery
 from kworktracker.presentation.aiogram.kb import ProjectMsgKeyboard, RefreshCb
+from kworktracker.presentation.aiogram.port import Text
 from kworktracker.presentation.aiogram.util.misc import truncate
 from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
-from kworktracker.presentation.port.text import Text
 
 
 def make_project_router() -> Router:

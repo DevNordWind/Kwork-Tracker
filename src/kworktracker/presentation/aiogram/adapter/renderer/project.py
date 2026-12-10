@@ -7,9 +7,9 @@ from kworktracker.infra.common.notification.renderer.abc import (
     Renderer,
 )
 from kworktracker.presentation.aiogram.kb import ProjectMsgKeyboard
+from kworktracker.presentation.aiogram.port import Text
 from kworktracker.presentation.aiogram.util.misc import truncate
 from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
-from kworktracker.presentation.port.text import Text
 
 
 class NewProjectRenderer(Renderer[NewProjectNotification]):

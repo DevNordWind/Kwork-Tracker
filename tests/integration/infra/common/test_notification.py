@@ -12,14 +12,12 @@ from kworktracker.app.common.port.notification import Notification
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.user.value_object import TelegramId
 from kworktracker.infra.common.notification.notification import (
+    SEND_NOTIFICATION_TASK_NAME,
     TaskIqTelegramNotification,
 )
 from kworktracker.infra.common.notification.renderer.abc import RenderedMessage
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
-from kworktracker.presentation.port.text import Text
-from kworktracker.presentation.taskiq.notification import (
-    SEND_NOTIFICATION_TASK_NAME,
-)
+from kworktracker.presentation.aiogram.port import Text
 from tests.factory.user import UserFactory
 
 

@@ -10,8 +10,8 @@ from kworktracker.infra.common.notification import TaskIqTelegramNotification
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
 from kworktracker.infra.common.session import SqlADatabaseSession
 from kworktracker.presentation.aiogram import setup_registry
+from kworktracker.presentation.aiogram.port import Text
 from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
-from kworktracker.presentation.port.text import Text
 
 
 class CommonAdaptersProvider(Provider):

@@ -7,13 +7,13 @@ from dishka.integrations.aiogram import (
 from kworktracker.app.common.port import ActorProvider
 from kworktracker.app.user.cmd.sync import SyncUser, SyncUserCmd
 from kworktracker.domain.common.value_object import UserActor
+from kworktracker.infra.framework.task_iq.actor_provider import TaskIqActorProvider
 from kworktracker.infra.presentation.text import FluentTranslatorHub
 from kworktracker.presentation.aiogram.adapter.actor_provider import (
     AiogramActorProvider,
 )
 from kworktracker.presentation.aiogram.error_translator import ErrorTranslator
-from kworktracker.presentation.port.text import Text, TranslatorHub
-from kworktracker.presentation.taskiq.adapter.actor_provider import TaskIqActorProvider
+from kworktracker.presentation.aiogram.port import Text, TranslatorHub
 
 
 class TextProvider(Provider):

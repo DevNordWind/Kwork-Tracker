@@ -3,8 +3,8 @@ from kworktracker.infra.common.notification.renderer.registry import RendererReg
 from kworktracker.presentation.aiogram.adapter.renderer.project import (
     NewProjectRenderer,
 )
+from kworktracker.presentation.aiogram.port import Text
 from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
-from kworktracker.presentation.port.text import Text
 
 
 def setup_registry(text: Text, normalizer: TextNormalizer) -> RendererRegistry:

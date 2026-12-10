@@ -10,8 +10,8 @@ import kworktracker.app
 from kworktracker.app.common.port.notification import Notification
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
 from kworktracker.presentation.aiogram import setup_registry
+from kworktracker.presentation.aiogram.port import Text
 from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
-from kworktracker.presentation.port.text import Text
 
 
 def _import_all_submodules(package: Any) -> None:  # noqa: ANN401

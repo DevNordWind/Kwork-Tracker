@@ -10,7 +10,7 @@ from kworktracker.domain.common.exception import (
     DomainPermissionDeniedError,
     EntityNotFoundError,
 )
-from kworktracker.presentation.port.text import Text
+from kworktracker.presentation.aiogram.port import Text
 
 logger = logging.getLogger(__name__)
 

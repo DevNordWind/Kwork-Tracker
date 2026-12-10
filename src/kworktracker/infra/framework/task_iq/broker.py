@@ -6,7 +6,8 @@ from taskiq.serializers import ORJSONSerializer
 from taskiq_redis import RedisAsyncResultBackend, RedisStreamBroker
 
 from kworktracker.config.config import Config
-from kworktracker.presentation.taskiq import register_tasks
+
+from .tasks import register_tasks
 
 MAX_LEN: Final[int] = 99_999
 RESULT_EX_TIME: Final[int] = 3600

@@ -5,7 +5,7 @@ from aiogram.types import (
 from dishka import FromDishka
 from dishka.integrations.aiogram import inject
 
-from kworktracker.presentation.port.text import Text
+from kworktracker.presentation.aiogram.port import Text
 
 
 def make_main_router() -> Router:

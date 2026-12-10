@@ -5,7 +5,7 @@ from taskiq import AsyncBroker
 
 from kworktracker.config.config import Config
 from kworktracker.infra.framework.sql_a.table import map_all
-from kworktracker.infra.framework.taskiq_ import make_broker
+from kworktracker.infra.framework.task_iq import make_broker
 from kworktracker.main.ioc import PROVIDERS, TaskIqAdaptersProvider
 
 
