@@ -31,4 +31,4 @@ ENV PATH="/app/.venv/bin:$PATH" \
 
 USER nonroot
 
-CMD ["python", "-m", "app.kworktracker.aiogram.polling"]
+CMD ["python", "-m", "kworktracker.main.aiogram.polling"]
