@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
 from kworktracker.app.common.port import ActorProvider, DatabaseSession
-from kworktracker.app.kwork.cmd.mark_bot_banned import MarkBotBanned
+from kworktracker.app.user.cmd.mark_bot_banned import MarkBotBanned
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.common.port import Clock
 from tests.const import FIXED_DATETIME

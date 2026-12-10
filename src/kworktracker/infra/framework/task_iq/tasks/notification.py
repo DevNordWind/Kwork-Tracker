@@ -14,7 +14,7 @@ from dishka import FromDishka
 from dishka.integrations.taskiq import inject
 from taskiq import AsyncBroker
 
-from kworktracker.app.kwork.cmd.mark_bot_banned import MarkBotBanned, MarkBotBannedCmd
+from kworktracker.app.user.cmd.mark_bot_banned import MarkBotBanned, MarkBotBannedCmd
 from kworktracker.infra.common.notification.notification import (
     SEND_NOTIFICATION_TASK_NAME,
 )

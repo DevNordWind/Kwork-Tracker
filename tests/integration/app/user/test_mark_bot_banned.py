@@ -1,7 +1,7 @@
 import pytest
 
 from kworktracker.app.common.port import DatabaseSession
-from kworktracker.app.kwork.cmd.mark_bot_banned import MarkBotBannedCmd
+from kworktracker.app.user.cmd.mark_bot_banned import MarkBotBannedCmd
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.common.exception import (
     DomainPermissionDeniedError,

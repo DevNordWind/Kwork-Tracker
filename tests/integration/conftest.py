@@ -15,7 +15,6 @@ from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.infra.framework.sql_a.table import map_all
 from kworktracker.main.ioc import (
     ConfigProvider,
-    KworkProjectDomainProvider,
     UserDomainProvider,
 )
 from tests.integration.ioc import (
@@ -75,7 +74,6 @@ async def container(
 
     container = make_async_container(
         TestKworkProjectAdaptersProvider(),
-        KworkProjectDomainProvider(),
         TestCommonAdaptersProvider(),
         TestKworkProjectHandlersProvider(),
         ConfigProvider(),

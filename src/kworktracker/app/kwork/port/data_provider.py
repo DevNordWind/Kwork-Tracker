@@ -9,6 +9,7 @@ class KworkProjectDataProviderError(ExternalServiceError):
     """Base exception for Kwork project data provider."""
 
     def __init__(self, reason: str) -> None:
+        super().__init__()
         self.reason = reason
 
     @override

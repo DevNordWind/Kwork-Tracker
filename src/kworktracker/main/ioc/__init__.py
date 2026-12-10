@@ -8,7 +8,6 @@ from .framework import (
 )
 from .kwork import (
     KworkProjectAdaptersProvider,
-    KworkProjectDomainProvider,
     KworkProjectHandlersProvider,
 )
 from .presentation import AiogramAdaptersProvider, TaskIqAdaptersProvider, TextProvider
@@ -22,7 +21,6 @@ __all__ = (
     "CommonAdaptersProvider",
     "ConfigProvider",
     "KworkProjectAdaptersProvider",
-    "KworkProjectDomainProvider",
     "KworkProjectHandlersProvider",
     "KworkProvider",
     "SqlAlchemyProvider",

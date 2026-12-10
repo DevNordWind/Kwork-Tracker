@@ -20,7 +20,7 @@ class UserNotFoundError(UserError, EntityNotFoundError):
         super().__init__(ident=str(ident), entity_kind=ENTITY_KIND)
 
 
-class UserAlreadyExistsError(AlreadyExistsError):
+class UserAlreadyExistsError(UserError, AlreadyExistsError):
     def __init__(self) -> None:
         super().__init__(entity_kind=ENTITY_KIND)
 

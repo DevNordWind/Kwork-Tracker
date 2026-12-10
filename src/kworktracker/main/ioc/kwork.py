@@ -17,10 +17,6 @@ from kworktracker.infra.kwork.reader import SqlAKworkProjectReader
 from kworktracker.infra.kwork.repo import SqlAKworkProjectRepo
 
 
-class KworkProjectDomainProvider(Provider):
-    scope = Scope.APP
-
-
 class KworkProjectHandlersProvider(Provider):
     scope = Scope.REQUEST
 

@@ -1,7 +1,7 @@
 from dishka import Provider, Scope, provide, provide_all
 from dishka.dependency_source.composite import CompositeDependencySource
 
-from kworktracker.app.kwork.cmd.mark_bot_banned import MarkBotBanned
+from kworktracker.app.user.cmd.mark_bot_banned import MarkBotBanned
 from kworktracker.app.user.cmd.sync import SyncUser
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.user.port import UserAdminsProvider

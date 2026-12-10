@@ -25,7 +25,9 @@ async def main() -> None:
 
     setup_dishka(container, dp)
 
-    return await dp.start_polling(bot)
+    await dp.start_polling(bot)
+
+    await container.close()
 
 
 if __name__ == "__main__":
