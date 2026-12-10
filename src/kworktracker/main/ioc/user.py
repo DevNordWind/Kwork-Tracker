@@ -1,6 +1,7 @@
 from dishka import Provider, Scope, provide, provide_all
 from dishka.dependency_source.composite import CompositeDependencySource
 
+from kworktracker.app.kwork.cmd.mark_bot_banned import MarkBotBanned
 from kworktracker.app.user.cmd.sync import SyncUser
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.user.port import UserAdminsProvider
@@ -18,7 +19,7 @@ class UserDomainProvider(Provider):
 class UserHandlersProvider(Provider):
     scope = Scope.REQUEST
 
-    handlers = provide_all(SyncUser)
+    handlers = provide_all(SyncUser, MarkBotBanned)
 
 
 class UserAdaptersProvider(Provider):
