@@ -28,9 +28,13 @@ class NewProjectRenderer(Renderer[NewProjectNotification]):
             text=self._text(
                 self.I18N_KEY,
                 name=escape(snap.name, quote=False),
-                description=truncate(
-                    self._normalize(escape(snap.description, quote=False)),
-                    self.MAX_DESCRIPTION_LENGTH,
+                description=escape(
+                    truncate(
+                        self._normalize(
+                            snap.description,
+                        ),
+                        limit=self.MAX_DESCRIPTION_LENGTH,
+                    )
                 ),
                 offers=snap.offers,
                 desired_budget=snap.desired_budget,

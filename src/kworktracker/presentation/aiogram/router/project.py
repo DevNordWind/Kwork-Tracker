@@ -78,9 +78,13 @@ def _render_refreshed_project(
     text: str = t(
         "refreshed-project",
         name=escape(refreshed["snapshot"]["name"], quote=False),
-        description=truncate(
-            normalize(escape(refreshed["snapshot"]["description"], quote=False)),
-            2500,
+        description=escape(
+            truncate(
+                normalize(
+                    refreshed["snapshot"]["description"],
+                ),
+                limit=2500,
+            )
         ),
         offers=refreshed["snapshot"]["offers"],
         desired_budget=refreshed["snapshot"]["desired_budget"],
