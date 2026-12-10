@@ -1,5 +1,6 @@
-from dishka import Provider, Scope, provide
+from dishka import Provider, Scope, provide, provide_all
 
+from kworktracker.app.user.cmd.sync import SyncUser
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.user.port import UserAdminsProvider
 from kworktracker.domain.user.service import UserService
@@ -11,6 +12,11 @@ class TestUserDomainProvider(Provider):
     scope = Scope.REQUEST
 
     factory = provide(UserService)
+
+
+class TestUserHandlersProvider(Provider):
+    scope = Scope.REQUEST
+    handlers = provide_all(SyncUser)
 
 
 class TestUserAdaptersProvider(Provider):

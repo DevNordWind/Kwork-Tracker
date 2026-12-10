@@ -17,7 +17,6 @@ from kworktracker.main.ioc import (
     ConfigProvider,
     KworkProjectDomainProvider,
     UserDomainProvider,
-    UserHandlersProvider,
 )
 from tests.integration.ioc import (
     TestCommonAdaptersProvider,
@@ -25,6 +24,7 @@ from tests.integration.ioc import (
     TestSqlAlchemyProvider,
     TestUserAdaptersProvider,
     TestUserDomainProvider,
+    TestUserHandlersProvider,
 )
 from tests.integration.ioc.kwork import TestKworkProjectHandlersProvider
 
@@ -81,7 +81,7 @@ async def container(
         ConfigProvider(),
         TestUserAdaptersProvider(),
         UserDomainProvider(),
-        UserHandlersProvider(),
+        TestUserHandlersProvider(),
         TestUserDomainProvider(),
         TestSqlAlchemyProvider(db_connection_url),
         skip_validation=False,
