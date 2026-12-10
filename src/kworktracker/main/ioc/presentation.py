@@ -12,8 +12,8 @@ from kworktracker.infra.presentation.text import FluentTranslatorHub
 from kworktracker.presentation.aiogram.adapter.actor_provider import (
     AiogramActorProvider,
 )
-from kworktracker.presentation.aiogram.error_translator import ErrorTranslator
 from kworktracker.presentation.aiogram.port import Text, TranslatorHub
+from kworktracker.presentation.aiogram.util.error_translator import ErrorTranslator
 
 
 class TextProvider(Provider):

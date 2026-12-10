@@ -21,6 +21,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "aiogram[test]>=3.34.0",
   "polyfactory>=3.5.0",
   "pre-commit>=4.7.0",
   "pyrefly>=1.5.2",

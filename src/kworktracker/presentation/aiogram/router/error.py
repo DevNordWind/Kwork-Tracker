@@ -7,7 +7,7 @@ from dishka.integrations.aiogram import inject
 
 from kworktracker.app.common.exception import AppError
 from kworktracker.domain.common.exception import DomainError
-from kworktracker.presentation.aiogram.error_translator import ErrorTranslator
+from kworktracker.presentation.aiogram.util.error_translator import ErrorTranslator
 
 logger = logging.getLogger(__name__)
 

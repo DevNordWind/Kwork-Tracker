@@ -54,6 +54,9 @@ fast = [
     { name = "aiodns" },
     { name = "uvloop", marker = "platform_python_implementation != 'PyPy' and (sys_platform == 'darwin' or sys_platform == 'linux')" },
 ]
+test = [
+    { name = "pytest" },
+]
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -582,6 +585,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "aiogram", extra = ["test"] },
     { name = "polyfactory" },
     { name = "pre-commit" },
     { name = "pyrefly" },
@@ -612,6 +616,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "aiogram", extras = ["test"], specifier = ">=3.34.0" },
     { name = "polyfactory", specifier = ">=3.5.0" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pyrefly", specifier = ">=1.5.2" },
