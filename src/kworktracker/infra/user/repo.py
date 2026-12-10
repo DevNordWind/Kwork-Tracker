@@ -26,8 +26,12 @@ class SqlAUserRepo(UserRepo):
         return (await self._session.scalars(stmt)).all()
 
     @override
-    async def get_by_ids(self, user_ids: Sequence[UserId]) -> Sequence[User]:
+    async def get_by_ids(
+        self, user_ids: Sequence[UserId], *, is_bot_banned: bool | None = None
+    ) -> Sequence[User]:
         stmt = select(User).where(user_table.c.id.in_(user_ids))
+        if is_bot_banned is not None:
+            stmt = stmt.where(user_table.c.is_bot_banned.is_(is_bot_banned))
 
         return (await self._session.scalars(stmt)).all()
 

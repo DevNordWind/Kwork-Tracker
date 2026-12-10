@@ -1,7 +1,6 @@
 import asyncio
 import logging
 
-import uvloop
 from aiogram import Bot
 from dishka import make_async_container
 from dishka.integrations.aiogram import setup_dishka
@@ -35,4 +34,6 @@ if __name__ == "__main__":
     if platform.startswith("win"):
         asyncio.run(main())
     else:
+        import uvloop
+
         uvloop.run(main())

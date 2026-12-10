@@ -28,7 +28,7 @@ class KworkProjectPermissionDeniedError(KworkProjectError, DomainPermissionDenie
         super().__init__(entity_kind=ENTITY_KIND, action=action, reason=reason)
 
 
-class KworkProjectAlreadyExistsErrorError(AlreadyExistsError):
+class KworkProjectAlreadyExistsError(AlreadyExistsError):
     def __init__(self) -> None:
         super().__init__(entity_kind=ENTITY_KIND)
 

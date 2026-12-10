@@ -3,14 +3,14 @@ from types import MappingProxyType
 
 from kworktracker.app.common.exception import AppError
 from kworktracker.domain.common.exception import DomainError
-from kworktracker.domain.kwork.exception import KworkProjectAlreadyExistsErrorError
+from kworktracker.domain.kwork.exception import KworkProjectAlreadyExistsError
 from kworktracker.domain.user.exception import UserAlreadyExistsError
 
 
 class IntegrityErrorMapper:
     MAPPING: Mapping[str, type[DomainError | AppError]] = MappingProxyType(
         {
-            "ix_KworkProject_external_id": KworkProjectAlreadyExistsErrorError,
+            "ix_KworkProject_external_id": KworkProjectAlreadyExistsError,
             "ix_User_telegram_id": UserAlreadyExistsError,
             "pk_User": UserAlreadyExistsError,
         },

@@ -16,7 +16,9 @@ class UserRepo(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    async def get_by_ids(self, user_ids: Sequence[UserId]) -> Sequence[User]:
+    async def get_by_ids(
+        self, user_ids: Sequence[UserId], *, is_bot_banned: bool | None = None
+    ) -> Sequence[User]:
         raise NotImplementedError
 
     @abstractmethod

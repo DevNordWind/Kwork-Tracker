@@ -8,7 +8,6 @@ authors = [{ name = "Ivan", email = "dev.ivanzakharov@gmail.com" }]
 dependencies = [
   "aiogram[fast]>=3.34.0",
   "alembic>=1.20.1",
-  "curl-cffi>=0.17.0",
   "dature[toml]>=1.7.0",
   "dishka>=1.10.1",
   "fluent-compiler>=1.1",

@@ -36,7 +36,8 @@ class NewProjectRenderer(Renderer[NewProjectNotification]):
                 self.I18N_KEY,
                 name=escape(p.name, quote=False),
                 description=_truncate(
-                    self._normalize(p.description), self.MAX_DESCRIPTION_LENGTH
+                    self._normalize(escape(p.description, quote=False)),
+                    self.MAX_DESCRIPTION_LENGTH,
                 ),
                 offers=p.offers,
                 desired_budget=p.desired_budget,

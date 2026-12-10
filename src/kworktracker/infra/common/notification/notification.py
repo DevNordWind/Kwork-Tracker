@@ -67,7 +67,7 @@ class TaskIqTelegramNotification(NotificationService):
     ) -> None:
         async with self._container() as scope:
             repo = await scope.get(UserRepo)
-            users = await repo.get_by_ids(user_ids=user_ids)
+            users = await repo.get_by_ids(user_ids=user_ids, is_bot_banned=False)
 
         telegram_ids = [user.telegram_id for user in users]
         rendered = self._renderer.render(notification=notification)
