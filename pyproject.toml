@@ -48,7 +48,7 @@ omit = ["*/infra/framework/sql_a/migration/*"]
 show_missing = true
 skip_covered = true
 skip_empty = true
-fail_under = 70
+fail_under = 75
 exclude_also = [
   "\\.\\.\\.$",
   "@(abc\\.)?abstractmethod",
