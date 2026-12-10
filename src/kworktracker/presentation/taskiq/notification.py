@@ -12,14 +12,14 @@ from aiogram.exceptions import (
 from aiogram.types import InlineKeyboardMarkup
 from dishka import FromDishka
 from dishka.integrations.taskiq import inject
-from taskiq import AsyncBroker, AsyncTaskiqDecoratedTask
+from taskiq import AsyncBroker
+
+from kworktracker.infra.common.notification.notification import (
+    SEND_NOTIFICATION_TASK_NAME,
+)
 
 logger = logging.getLogger(__name__)
 
-SEND_NOTIFICATION_TASK_NAME: Final[str] = "SEND_NOTIFICATION_TASK"
-type SendNotificationTask = AsyncTaskiqDecoratedTask[
-    [int, str, InlineKeyboardMarkup | None], None
-]
 
 _MAX_INLINE_FLOOD_WAIT: Final = 30
 

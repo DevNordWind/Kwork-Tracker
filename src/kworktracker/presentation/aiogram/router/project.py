@@ -16,9 +16,9 @@ from kworktracker.app.kwork.cmd.refresh import (
 )
 from kworktracker.app.kwork.dto import KworkProjectDTO
 from kworktracker.app.kwork.query.read import ReadKworkProject, ReadKworkProjectQuery
-from kworktracker.infra.common.notification.normalizer import TextNormalizer
-from kworktracker.infra.common.notification.renderer.project.renderer import RefreshCb
-from kworktracker.presentation.aiogram.kb import ProjectMsgKeyboard
+from kworktracker.presentation.aiogram.kb import ProjectMsgKeyboard, RefreshCb
+from kworktracker.presentation.aiogram.util.misc import truncate
+from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
 from kworktracker.presentation.port.text import Text
 
 
@@ -62,7 +62,11 @@ def make_project_router() -> Router:
             case InaccessibleMessage():
                 return await callback.message.answer(
                     text=text,
-                    reply_markup=ProjectMsgKeyboard.make(text=t, project=refreshed),
+                    reply_markup=ProjectMsgKeyboard.make(
+                        text=t,
+                        link=refreshed["snapshot"]["link"],
+                        external_id=refreshed["external_id"],
+                    ),
                 )
 
     return router
@@ -74,8 +78,8 @@ def _render_refreshed_project(
     text: str = t(
         "refreshed-project",
         name=escape(refreshed["snapshot"]["name"], quote=False),
-        description=_truncate(
-            normalize(refreshed["snapshot"]["description"]),
+        description=truncate(
+            normalize(escape(refreshed["snapshot"]["description"], quote=False)),
             2500,
         ),
         offers=refreshed["snapshot"]["offers"],
@@ -90,7 +94,3 @@ def _render_refreshed_project(
         )
 
     return text
-
-
-def _truncate(text: str, limit: int) -> str:
-    return text if len(text) <= limit else text[:limit].rstrip() + "…"

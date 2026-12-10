@@ -7,10 +7,10 @@ from kworktracker.app.common.port import DatabaseSession, NotificationService
 from kworktracker.domain.common.port import Clock, UUIDProvider
 from kworktracker.infra.common.clock import SystemClock
 from kworktracker.infra.common.notification import TaskIqTelegramNotification
-from kworktracker.infra.common.notification.normalizer import TextNormalizer
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
-from kworktracker.infra.common.notification.setup import setup_registry
 from kworktracker.infra.common.session import SqlADatabaseSession
+from kworktracker.presentation.aiogram import setup_registry
+from kworktracker.presentation.aiogram.util.normalizer import TextNormalizer
 from kworktracker.presentation.port.text import Text
 
 
@@ -41,8 +41,7 @@ class CommonAdaptersProvider(Provider):
         broker: AsyncBroker,
         renderer: RendererRegistry,
         app_container: AsyncContainer,
-        text: Text,
     ) -> NotificationService:
         return TaskIqTelegramNotification(
-            broker=broker, renderer=renderer, app_container=app_container, text=text
+            broker=broker, renderer=renderer, app_container=app_container
         )

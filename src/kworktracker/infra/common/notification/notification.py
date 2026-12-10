@@ -5,18 +5,18 @@ from typing import override
 
 from aiogram.types import InlineKeyboardMarkup
 from dishka import AsyncContainer
-from taskiq import AsyncBroker
+from taskiq import AsyncBroker, AsyncTaskiqDecoratedTask
 
 from kworktracker.app.common.port import NotificationService
 from kworktracker.app.common.port.notification import Notification
 from kworktracker.app.user.port.repo import UserRepo
 from kworktracker.domain.user.value_object import TelegramId, UserId
 from kworktracker.infra.common.notification.renderer.registry import RendererRegistry
-from kworktracker.presentation.port.text import Text
-from kworktracker.presentation.taskiq.notification import (
-    SEND_NOTIFICATION_TASK_NAME,
-    SendNotificationTask,
-)
+
+SEND_NOTIFICATION_TASK_NAME = "SEND_NOTIFICATION_TASK"
+type SendNotificationTask = AsyncTaskiqDecoratedTask[
+    [int, str, InlineKeyboardMarkup | None], None
+]
 
 
 class TaskIqTelegramNotification(NotificationService):
@@ -25,7 +25,6 @@ class TaskIqTelegramNotification(NotificationService):
         broker: AsyncBroker,
         renderer: RendererRegistry,
         app_container: AsyncContainer,
-        text: Text,
         *,
         concurrency_limit: int = 200,
     ) -> None:
@@ -40,7 +39,6 @@ class TaskIqTelegramNotification(NotificationService):
         self._task: SendNotificationTask = task
         self._renderer = renderer
         self._container = app_container
-        self._text = text
 
         self._sem = Semaphore(concurrency_limit)
 

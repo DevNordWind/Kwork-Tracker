@@ -8,7 +8,7 @@ class Text(ABC):
 
     @abstractmethod
     def is_key_exist(self, key: str) -> bool:
-        raise NotADirectoryError
+        raise NotImplementedError
 
 
 class TranslatorHub(ABC):

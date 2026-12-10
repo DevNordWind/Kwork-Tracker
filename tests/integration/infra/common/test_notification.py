@@ -100,13 +100,11 @@ def sut(
     registered_broker: InMemoryBroker,
     renderer: AsyncMock,
     container: AsyncContainer,
-    text: Text,
 ) -> TaskIqTelegramNotification:
     return TaskIqTelegramNotification(
         broker=registered_broker,
         renderer=renderer,
         app_container=container,
-        text=text,
     )
 
 
@@ -116,14 +114,12 @@ class TestTaskIqTelegramNotificationInit:
         broker: InMemoryBroker,
         renderer: AsyncMock,
         container: AsyncContainer,
-        text: Text,
     ) -> None:
         with pytest.raises(RuntimeError) as e:
             TaskIqTelegramNotification(
                 broker=broker,
                 renderer=renderer,
                 app_container=container,
-                text=text,
             )
 
         assert SEND_NOTIFICATION_TASK_NAME in str(e.value)
@@ -201,7 +197,6 @@ class TestTaskIqTelegramNotificationSendMany:
         registered_broker: InMemoryBroker,
         renderer: AsyncMock,
         container: AsyncContainer,
-        text: Text,
         user_repo: AsyncMock,
         sent: SentTasks,
     ) -> None:
@@ -212,7 +207,6 @@ class TestTaskIqTelegramNotificationSendMany:
             broker=registered_broker,
             renderer=renderer,
             app_container=container,
-            text=text,
             concurrency_limit=limit,
         )
 
