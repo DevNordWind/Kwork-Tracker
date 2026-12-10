@@ -44,10 +44,11 @@ class ReadKworkProject:
         ident = query.unwrap()
 
         kwork: KworkProjectDTO | None
-        if isinstance(ident, UUID):
-            kwork = await self._reader.read(kwork_id=ident)
-        else:
-            kwork = await self._reader.read_by_external_id(external_id=ident)
+        match ident:
+            case UUID():
+                kwork = await self._reader.read(kwork_id=ident)
+            case int():
+                kwork = await self._reader.read_by_external_id(external_id=ident)
 
         if kwork is None:
             raise KworkProjectNotFoundError(ident=ident)
