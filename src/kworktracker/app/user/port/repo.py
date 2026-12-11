@@ -1,9 +1,9 @@
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 
-from kworktracker.domain.entity.user import User
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.value_object.user import UserId
+from kworktracker.domain.user.entity import User
+from kworktracker.domain.user.enums import UserRole
+from kworktracker.domain.user.value_object import TelegramId, UserId
 
 
 class UserRepo(ABC):
@@ -16,9 +16,15 @@ class UserRepo(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    async def get_by_ids(self, user_ids: Sequence[UserId]) -> Sequence[User]:
+    async def get_by_ids(
+        self, user_ids: Sequence[UserId], *, is_bot_banned: bool | None = None
+    ) -> Sequence[User]:
         raise NotImplementedError
 
     @abstractmethod
     async def get(self, user_id: UserId) -> User | None:
+        raise NotImplementedError
+
+    @abstractmethod
+    async def get_by_telegram_id(self, telegram_id: TelegramId) -> User | None:
         raise NotImplementedError

@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := check
 RUN := uv run --frozen
 
-.PHONY: fix lint typecheck test check slotscheck test-unit
+.PHONY: fix lint typecheck test check slotscheck test-unit ci
 
 fix:
 	$(RUN) ruff check --fix
@@ -20,7 +20,7 @@ lint:
 	uv lock --check
 
 typecheck:
-	$(RUN) pyrefly check
+	$(RUN) pyrefly check --no-progress-bar
 
 test-unit:
 	$(RUN) pytest tests/unit
@@ -29,3 +29,5 @@ test:
 	$(RUN) pytest tests --cov
 
 check: lint typecheck test-unit slotscheck
+
+ci: lint typecheck slotscheck test

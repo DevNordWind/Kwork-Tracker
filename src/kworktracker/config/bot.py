@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.user.value_object import TelegramId
 
 
 @dataclass(slots=True, frozen=True)

@@ -1,5 +1,5 @@
 from typing import Final
 
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.user.value_object import TelegramId
 
 TELEGRAM_ID: Final[TelegramId] = TelegramId(1)

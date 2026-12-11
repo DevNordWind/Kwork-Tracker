@@ -4,23 +4,22 @@ from typing import Any, override
 from sqlalchemy import Dialect, Text, TypeDecorator
 from sqlalchemy.dialects.postgresql import JSONB
 
-from kworktracker.domain.value_object.kwork import KworkProjectData
-from kworktracker.domain.value_object.tz_aware_dt import TzAwareDatetime
+from kworktracker.domain.common.tz_aware_dt.value_object import TzAwareDatetime
+from kworktracker.domain.kwork.value_object import KworkProjectSnapshot
 
 
-class KworkProjectDataType(TypeDecorator[KworkProjectData]):
+class KworkProjectSnapshotType(TypeDecorator[KworkProjectSnapshot]):
     impl = JSONB(none_as_null=True, astext_type=Text())
     cache_ok = True
 
     @override
     def process_bind_param(
-        self, value: KworkProjectData | None, dialect: Dialect
+        self, value: KworkProjectSnapshot | None, dialect: Dialect
     ) -> dict[str, Any] | None:
         if value is None:
             return None
 
         return {
-            "id": value.id,
             "name": value.name,
             "description": value.description,
             "offers": value.offers,
@@ -34,12 +33,11 @@ class KworkProjectDataType(TypeDecorator[KworkProjectData]):
     @override
     def process_result_value(
         self, value: dict[str, Any] | None, dialect: Dialect
-    ) -> KworkProjectData | None:
+    ) -> KworkProjectSnapshot | None:
         if value is None:
             return None
 
-        return KworkProjectData(
-            id=value["id"],
+        return KworkProjectSnapshot(
             name=value["name"],
             description=value["description"],
             offers=value["offers"],

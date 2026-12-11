@@ -8,7 +8,6 @@ authors = [{ name = "Ivan", email = "dev.ivanzakharov@gmail.com" }]
 dependencies = [
   "aiogram[fast]>=3.34.0",
   "alembic>=1.20.1",
-  "curl-cffi>=0.17.0",
   "dature[toml]>=1.7.0",
   "dishka>=1.10.1",
   "fluent-compiler>=1.1",
@@ -22,6 +21,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "aiogram[test]>=3.34.0",
   "polyfactory>=3.5.0",
   "pre-commit>=4.7.0",
   "pyrefly>=1.5.2",
@@ -48,12 +48,17 @@ omit = ["*/infra/framework/sql_a/migration/*"]
 show_missing = true
 skip_covered = true
 skip_empty = true
-fail_under = 70
+fail_under = 75
 exclude_also = [
   "\\.\\.\\.$",
   "@(abc\\.)?abstractmethod",
   "@overload",
   "if TYPE_CHECKING:",
+]
+omit = [
+  "src/kworktracker/main/aiogram/polling.py",
+  "src/kworktracker/main/taskiq/broker.py",
+  "src/kworktracker/main/taskiq/scheduler.py",
 ]
 
 [tool.pyrefly]
@@ -97,4 +102,4 @@ docstring-code-format = true
 
 [tool.slotscheck]
 strict-imports = true
-exclude-modules = '^kworktracker\.infra\.framework\.sql_a\.migration(\.|$)'
+exclude-modules = '^kworktracker\.(infra\.framework\.sql_a\.migration|main)(\.|$)'

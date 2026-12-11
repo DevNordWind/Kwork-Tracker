@@ -1,5 +1,5 @@
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.value_object.user import TelegramId, UserId
+from kworktracker.domain.user.enums import UserRole
+from kworktracker.domain.user.value_object import TelegramId, UserId
 from tests.unit.factory.const import TELEGRAM_ID
 
 from .fake import UserFactoryBuilder

@@ -14,7 +14,7 @@ from kworktracker.config import DatabaseConfig
 from kworktracker.config.bot import BotConfig
 from kworktracker.config.config import Config
 from kworktracker.config.kwork import KworkConfig
-from kworktracker.infra.framework.taskiq_ import make_broker
+from kworktracker.infra.framework.task_iq import make_broker
 
 
 class SqlAlchemyProvider(Provider):

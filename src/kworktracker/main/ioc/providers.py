@@ -12,7 +12,6 @@ from .framework import (
 )
 from .kwork import (
     KworkProjectAdaptersProvider,
-    KworkProjectDomainProvider,
     KworkProjectHandlersProvider,
 )
 from .presentation import TextProvider
@@ -20,7 +19,6 @@ from .user import UserAdaptersProvider, UserDomainProvider, UserHandlersProvider
 
 PROVIDERS: Final[tuple[Provider, ...]] = (
     KworkProjectAdaptersProvider(),
-    KworkProjectDomainProvider(),
     KworkProjectHandlersProvider(),
     CommonAdaptersProvider(),
     SqlAlchemyProvider(),

@@ -2,13 +2,14 @@ from abc import ABC, abstractmethod
 from typing import override
 
 from kworktracker.app.common.exception import ExternalServiceError
-from kworktracker.domain.value_object.kwork import KworkProjectData
+from kworktracker.domain.kwork.value_object import FetchedProjectSnapshot
 
 
 class KworkProjectDataProviderError(ExternalServiceError):
     """Base exception for Kwork project data provider."""
 
     def __init__(self, reason: str) -> None:
+        super().__init__()
         self.reason = reason
 
     @override
@@ -21,23 +22,28 @@ class RetryableKworkProjectDataProviderError(
 ):
     """Temporary provider error."""
 
-    def __init__(self, reason: str) -> None:
-        super().__init__(reason)
-
 
 class NonRetryableKworkProjectDataProviderError(
     KworkProjectDataProviderError,
 ):
     """Permanent provider error."""
 
-    def __init__(self, reason: str) -> None:
-        super().__init__(reason)
+
+class KworkProjectDataProviderNotFoundError(NonRetryableKworkProjectDataProviderError):
+    def __init__(self, requested_project_id: int | None, reason: str) -> None:
+        super().__init__(reason=reason)
+        self.requested_project_id = requested_project_id
 
 
 class KworkProjectDataProvider(ABC):
     @abstractmethod
-    async def fetch(
+    async def fetch_many(
         self,
-    ) -> list[KworkProjectData]:
+    ) -> list[FetchedProjectSnapshot]:
         """Returns projects from the first page."""
+        raise NotImplementedError
+
+    @abstractmethod
+    async def fetch(self, project_id: int) -> FetchedProjectSnapshot:
+        """Returns projects by id."""
         raise NotImplementedError

@@ -1,75 +1,57 @@
 from dataclasses import dataclass
-from datetime import timedelta
-from typing import Final
-from uuid import UUID
 
-from kworktracker.app.common.port import DatabaseSession, NotificationService
-from kworktracker.app.common.port.notification import Notification
+from kworktracker.app.common.port import ActorProvider, DatabaseSession
+from kworktracker.app.kwork.port.data_provider import KworkProjectDataProvider
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
-from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.enums.user import UserRole
-from kworktracker.domain.factory.kwork import KworkProjectFactory
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.value_object.kwork import KworkProjectData
-
-NOTIFICATION_FRESHNESS: Final[timedelta] = timedelta(minutes=5)
-
-
-@dataclass(slots=True, frozen=True)
-class NewProjectNotification(Notification):
-    project: KworkProjectData
+from kworktracker.domain.common.port import Clock
+from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.exception import KworkProjectNotFoundError
+from kworktracker.domain.kwork.policy import KworkProjectAccessPolicy
+from kworktracker.domain.kwork.value_object import (
+    KworkProjectExternalId,
+)
 
 
 @dataclass(slots=True, frozen=True)
 class RefreshKworkProjectCmd:
-    fetched_data: KworkProjectData
+    external_id: int
 
 
 class RefreshKworkProject:
     def __init__(
         self,
         project_repo: KworkProjectRepo,
-        project_factory: KworkProjectFactory,
-        user_repo: UserRepo,
+        data_provider: KworkProjectDataProvider,
         session: DatabaseSession,
-        notification: NotificationService,
         clock: Clock,
+        actor_provider: ActorProvider,
     ) -> None:
         self._project_repo = project_repo
-        self._project_factory = project_factory
-        self._user_repo = user_repo
+        self._data_provider = data_provider
         self._session = session
-        self._notification = notification
         self._clock = clock
+        self._actor_prvider = actor_provider
 
-    async def __call__(self, cmd: RefreshKworkProjectCmd) -> UUID | None:
-        current_project = await self._project_repo.get_by_external_id(
-            external_id=cmd.fetched_data.id
-        )
+    async def __call__(self, cmd: RefreshKworkProjectCmd) -> None:
+        KworkProjectAccessPolicy.ensure_can_sync(actor=await self._actor_prvider.get())
 
-        if current_project is not None:
-            current_project.sync_data(now=self._clock.now(), new_data=cmd.fetched_data)
-            await self._session.commit()
-            return None
-
-        new_project = self._project_factory.make(data=cmd.fetched_data)
-        new_project_id = new_project.id
-        await self._project_repo.add(project=new_project)
+        project = await self._get(cmd)
+        external_id = project.external_id
         await self._session.commit()
 
-        if (
-            cmd.fetched_data.created_at.value + NOTIFICATION_FRESHNESS
-            <= self._clock.now().value
-        ):
-            return new_project_id
+        fetched = await self._data_provider.fetch(project_id=external_id)
 
-        users = await self._user_repo.get_by_role(
-            role=UserRole.ADMIN,
+        project = await self._get(cmd)
+        project.sync(now=self._clock.now(), fetched=fetched)
+        await self._session.commit()
+
+    async def _get(self, cmd: RefreshKworkProjectCmd) -> KworkProject:
+        project = await self._project_repo.get_by_external_id(
+            external_id=KworkProjectExternalId(cmd.external_id)
         )
+        if project is None:
+            raise KworkProjectNotFoundError(
+                ident=KworkProjectExternalId(cmd.external_id)
+            )
 
-        await self._notification.send_many(
-            user_ids=[user.id for user in users],
-            notification=NewProjectNotification(project=cmd.fetched_data),
-        )
-
-        return new_project_id
+        return project

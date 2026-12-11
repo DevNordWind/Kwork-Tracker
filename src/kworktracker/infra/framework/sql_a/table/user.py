@@ -1,7 +1,7 @@
-from sqlalchemy import UUID, BigInteger, Column, Enum, Table
+from sqlalchemy import UUID, BigInteger, Boolean, Column, Enum, Table
 
-from kworktracker.domain.entity.user import User
-from kworktracker.domain.enums.user import UserRole
+from kworktracker.domain.user.entity import User
+from kworktracker.domain.user.enums import UserRole
 from kworktracker.infra.framework.sql_a.custom_type import (
     TzAwareDatetimeType,
 )
@@ -17,9 +17,11 @@ user_table = Table(
         UUID,
         primary_key=True,
     ),
-    Column("telegram_id", BigInteger, nullable=False, unique=True),
+    Column("telegram_id", BigInteger, nullable=False, unique=True, index=True),
     Column("role", Enum(UserRole), nullable=False),
     Column("reg_at", TzAwareDatetimeType, nullable=False),
+    Column("refreshed_at", TzAwareDatetimeType, nullable=True),
+    Column("is_bot_banned", Boolean, nullable=False),
 )
 
 
@@ -32,5 +34,7 @@ def map_user() -> None:
             "_telegram_id": user_table.c.telegram_id,
             "_role": user_table.c.role,
             "_reg_at": user_table.c.reg_at,
+            "_refreshed_at": user_table.c.refreshed_at,
+            "_is_bot_banned": user_table.c.is_bot_banned,
         },
     )

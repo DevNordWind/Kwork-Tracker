@@ -2,11 +2,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import override
 
-from kworktracker.domain.factory.user import UserFactory
-from kworktracker.domain.port.clock import Clock
-from kworktracker.domain.port.user import UserAdminsProvider
-from kworktracker.domain.port.uuid_provider import UUIDProvider
-from kworktracker.domain.value_object.user import TelegramId
+from kworktracker.domain.common.port import Clock, UUIDProvider
+from kworktracker.domain.user.port import UserAdminsProvider
+from kworktracker.domain.user.service import UserService
+from kworktracker.domain.user.value_object import TelegramId
 
 
 class FakeUserAdminsProvider(UserAdminsProvider):
@@ -29,8 +28,8 @@ class UserFactoryBuilder:
         uuid_provider: UUIDProvider | None = None,
         clock: Clock | None = None,
         admins_provider: UserAdminsProvider | None = None,
-    ) -> UserFactory:
-        return UserFactory(
+    ) -> UserService:
+        return UserService(
             uuid_provider=uuid_provider or self.uuid_provider,
             clock=clock or self.clock,
             admins_provider=admins_provider or self.admins_provider,

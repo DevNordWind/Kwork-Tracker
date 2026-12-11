@@ -1,7 +1,10 @@
 from abc import ABC, abstractmethod
 
-from kworktracker.domain.entity.kwork import KworkProject
-from kworktracker.domain.value_object.kwork import KworkProjectId
+from kworktracker.domain.kwork.entity import KworkProject
+from kworktracker.domain.kwork.value_object import (
+    KworkProjectExternalId,
+    KworkProjectId,
+)
 
 
 class KworkProjectRepo(ABC):
@@ -14,5 +17,7 @@ class KworkProjectRepo(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    async def get_by_external_id(self, external_id: int) -> KworkProject | None:
+    async def get_by_external_id(
+        self, external_id: KworkProjectExternalId
+    ) -> KworkProject | None:
         raise NotImplementedError

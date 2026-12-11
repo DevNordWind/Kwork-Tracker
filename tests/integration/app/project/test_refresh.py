@@ -1,119 +1,88 @@
-from datetime import timedelta
+import pytest
 
 from kworktracker.app.common.port import DatabaseSession
 from kworktracker.app.kwork.cmd.refresh import (
-    NOTIFICATION_FRESHNESS,
     RefreshKworkProjectCmd,
 )
 from kworktracker.app.kwork.port.repo import KworkProjectRepo
-from kworktracker.app.user.port.repo import UserRepo
-from kworktracker.domain.value_object.kwork import KworkProjectId
-from tests.const import FIXED_AWARE_DT
-from tests.factory.kwork import KworkProjectDataFactory, KworkProjectFactory
-from tests.factory.user import UserFactory
-from tests.stub import StubClock
-
-from .factory import RerfreshKworkProjectFactory
+from kworktracker.domain.kwork.exception import (
+    KworkProjectNotFoundError,
+    KworkProjectPermissionDeniedError,
+)
+from kworktracker.domain.kwork.value_object import (
+    KworkProjectId,
+)
+from kworktracker.domain.user.enums import UserRole
+from tests.factory.kwork import (
+    FetchedProjectSnapshotFactory,
+    KworkProjectFactory,
+)
+from tests.integration.app.project.factory import (
+    DEFAULT_FETCHED,
+    RefreshKworkProjectFactory,
+)
+from tests.integration.fake import FakeActorProvider
 
 
 class TestRefreshKworkProjectHappyPath:
-    async def test_creates_new_project_and_send_notifications(
+    async def test_refresh_project(
         self,
-        refresh_factory: RerfreshKworkProjectFactory,
-        user_repo: UserRepo,
+        refresh_factory: RefreshKworkProjectFactory,
         session: DatabaseSession,
         project_repo: KworkProjectRepo,
     ) -> None:
         # Arrange
-        admin = UserFactory.build()
-        await user_repo.add(admin)
+        project = KworkProjectFactory.build(
+            fetched=FetchedProjectSnapshotFactory.build()
+        )
+        project_id = project.id
+        external_id = project.external_id
+        await project_repo.add(project)
         await session.commit()
 
-        project_data = KworkProjectDataFactory.build()
         sut = refresh_factory.make()
 
         # Act
-        project_id = await sut(RefreshKworkProjectCmd(fetched_data=project_data))
+        await sut(RefreshKworkProjectCmd(external_id=external_id))
 
         # Assert
-        assert project_id is not None
         refreshed_project = await project_repo.get(
             project_id=KworkProjectId(project_id)
         )
         assert refreshed_project is not None
-        assert refreshed_project.data == project_data
-        assert refreshed_project.created_at == FIXED_AWARE_DT
+        assert refreshed_project.snapshot == DEFAULT_FETCHED.snapshot
 
-        refresh_factory.notification.send_many.assert_called_once()
 
-    async def test_creates_new_project_and_does_not_send_notifications_on_old_data(
+class TestRefreshKworkProjectNegativePath:
+    async def test_raises_on_not_found(
         self,
-        refresh_factory: RerfreshKworkProjectFactory,
-        user_repo: UserRepo,
-        session: DatabaseSession,
-        project_repo: KworkProjectRepo,
+        refresh_factory: RefreshKworkProjectFactory,
     ) -> None:
         # Arrange
-        admin = UserFactory.build()
-        await user_repo.add(admin)
-        await session.commit()
+        external_id = 123
+        sut = refresh_factory.make()
 
-        project_data = KworkProjectDataFactory.build()
-        now = FIXED_AWARE_DT.with_offset(
-            offset=NOTIFICATION_FRESHNESS + timedelta(minutes=1)
-        )
-        sut = refresh_factory.make(clock=StubClock(now=now.value))
+        # Act & Assert
+        with pytest.raises(KworkProjectNotFoundError):
+            await sut(RefreshKworkProjectCmd(external_id))
 
-        # Act
-        project_id = await sut(RefreshKworkProjectCmd(fetched_data=project_data))
-
-        # Assert
-        assert project_id is not None
-        refreshed_project = await project_repo.get(
-            project_id=KworkProjectId(project_id)
-        )
-        assert refreshed_project is not None
-        assert refreshed_project.data == project_data
-        assert refreshed_project.created_at == now
-
-        refresh_factory.notification.send_many.assert_not_called()
-
-    async def test_just_sync_data_if_project_already_exists(
+    async def test_raises_on_forbidden_actor(
         self,
-        refresh_factory: RerfreshKworkProjectFactory,
-        user_repo: UserRepo,
-        session: DatabaseSession,
+        refresh_factory: RefreshKworkProjectFactory,
         project_repo: KworkProjectRepo,
+        session: DatabaseSession,
     ) -> None:
         # Arrange
-        admin = UserFactory.build()
-        await user_repo.add(admin)
-        current_project_data = KworkProjectDataFactory.build(id=1, name="Original name")
-        current_project = KworkProjectFactory.build(data=current_project_data)
-        current_project_id = current_project.id
-        await project_repo.add(current_project)
-
+        project = KworkProjectFactory.build(
+            fetched=FetchedProjectSnapshotFactory.build()
+        )
+        external_id = project.external_id
+        await project_repo.add(project)
         await session.commit()
-
-        new_project_data = KworkProjectDataFactory.build(id=1, name="New name")
-        now = FIXED_AWARE_DT.with_offset(
-            offset=NOTIFICATION_FRESHNESS + timedelta(minutes=1)
+        sut = refresh_factory.make(
+            actor_provider=FakeActorProvider.make_with_user(user_role=UserRole.STRANGER)
         )
-        sut = refresh_factory.make(clock=StubClock(now=now.value))
 
-        # Act
-        project_id = await sut(RefreshKworkProjectCmd(fetched_data=new_project_data))
-
-        # Assert
-        assert project_id is None
-        refreshed_project = await project_repo.get(
-            project_id=KworkProjectId(current_project_id)
-        )
-        assert refreshed_project is not None
-        assert refreshed_project.data == new_project_data
-        assert refreshed_project.refreshed_at == now
-
-        refresh_factory.notification.send_many.assert_not_called()
-
-
-class TestRefreshKworkProjectNegativePath: ...
+        # Act & Assert
+        with pytest.raises(KworkProjectPermissionDeniedError):
+            await sut(RefreshKworkProjectCmd(external_id))

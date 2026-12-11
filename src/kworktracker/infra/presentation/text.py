@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fluent_compiler.bundle import FluentBundle  # type: ignore[import-untyped]
 
-from kworktracker.presentation.aiogram.port.text import Text, TranslatorHub
+from kworktracker.presentation.aiogram.port import Text, TranslatorHub
 
 NeedStringify = None | bool | UUID
 
@@ -27,6 +27,10 @@ class FluentText(Text):
         if errors:
             logger.error(errors)
         return result  # type: ignore[no-any-return]
+
+    @override
+    def is_key_exist(self, key: str) -> bool:
+        return key in self.bundle._compiled_messages  # noqa: SLF001
 
     @staticmethod
     def _handle_kwargs(kwargs: dict[str, Any]) -> dict[str, str]:

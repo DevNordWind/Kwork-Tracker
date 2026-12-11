@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from kworktracker.domain.value_object.user import UserId
+from kworktracker.domain.user.value_object import UserId
 
 
 @dataclass(slots=True, frozen=True)
