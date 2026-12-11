@@ -2,7 +2,11 @@
 
 # 🤖 Kwork Tracker
 
-Telegram-бот, уведомляющий о новых проектах на бирже Kwork, *вдохновленный принципами чистой архитектуры*
+Telegram-бот, уведомляющий о новых проектах на бирже Kwork, _вдохновленный принципами чистой архитектуры_
+
+<p align="center">
+  <img src="docs/screen.png"  width="376" alt="Application Screenshot">
+</p>
 
 **Русский** · [**English**](docs/README_en.md)
 
@@ -17,7 +21,6 @@ Telegram-бот, уведомляющий о новых проектах на б
 > Kwork Tracker не использует официальный API Kwork.
 
 ---
-
 
 ## Настройка и запуск
 
@@ -35,12 +38,12 @@ cp config.example.toml config.toml
 
 Параметры, нуждающиеся в разъяснении:
 
-| Секция | Параметр                  | Описание                                                                                                                      |
-| ------ | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| bot    | token                     | Токен бота из [@BotFather](https://t.me/BotFather)                                                                            |
+| Секция | Параметр                  | Описание                                                                                                                         |
+| ------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| bot    | token                     | Токен бота из [@BotFather](https://t.me/BotFather)                                                                               |
 | bot    | admins                    | Список Telegram-id администраторов бота, например `[123456789]`. Свой id можно узнать у [@userinfobot](https://t.me/userinfobot) |
-| kwork  | category_ids              | Список id категорий на бирже Kwork, которые нуждаются в отслеживании                                                          |
-| kwork  | refresh_projects_interval | Интервал опроса Kwork. [Поддерживаемые форматы](https://dature.readthedocs.io/en/v0.22.0/supported_types/#timedelta)          |
+| kwork  | category_ids              | Список id категорий на бирже Kwork, которые нуждаются в отслеживании                                                             |
+| kwork  | refresh_projects_interval | Интервал опроса Kwork. [Поддерживаемые форматы](https://dature.readthedocs.io/en/v0.22.0/supported_types/#timedelta)             |
 
 > [!NOTE]
 > Рекомендуется оставить `[db.sql_alchemy]` как есть

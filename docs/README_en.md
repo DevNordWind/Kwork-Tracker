@@ -4,6 +4,10 @@
 
 A Telegram bot that notifies you about new projects on the Kwork marketplace, *inspired by the principles of clean architecture*
 
+<p align="center">
+  <img src="screen.png"  width="376" alt="Application Screenshot">
+</p>
+
 [**Русский**](../README.md) · **English**
 
 </div>
