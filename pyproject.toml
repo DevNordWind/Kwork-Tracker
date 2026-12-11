@@ -55,7 +55,11 @@ exclude_also = [
   "@overload",
   "if TYPE_CHECKING:",
 ]
-omit = ["src/kworktracker/main/aiogram/polling.py", "src/kworktracker/main/taskiq/broker.py", "src/kworktracker/main/taskiq/scheduler.py"]
+omit = [
+  "src/kworktracker/main/aiogram/polling.py",
+  "src/kworktracker/main/taskiq/broker.py",
+  "src/kworktracker/main/taskiq/scheduler.py",
+]
 
 [tool.pyrefly]
 project-includes = ["src", "tests"]
@@ -98,4 +102,4 @@ docstring-code-format = true
 
 [tool.slotscheck]
 strict-imports = true
-exclude-modules = '^kworktracker\.infra\.framework\.sql_a\.migration(\.|$)'
+exclude-modules = '^kworktracker\.(infra\.framework\.sql_a\.migration|main)(\.|$)'

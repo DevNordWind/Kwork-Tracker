@@ -46,7 +46,7 @@ repos:
         language: system
         pass_filenames: false
         stages: [pre-push]
-      - id: unit test
+      - id: unit-test
         name: pytest (unit)
         entry: make test-unit
         language: system
