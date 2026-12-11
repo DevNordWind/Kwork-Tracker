@@ -27,3 +27,12 @@ jobs:
         run: uv run --frozen pre-commit run --all-files --show-diff-on-failure
       - name: Check code
         run: make ci
+      - name: Generate coverage report
+        run: uv run --frozen coverage xml
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
