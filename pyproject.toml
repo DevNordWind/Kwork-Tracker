@@ -55,6 +55,7 @@ exclude_also = [
   "@overload",
   "if TYPE_CHECKING:",
 ]
+omit = ["src/kworktracker/main/aiogram/polling.py", "src/kworktracker/main/taskiq/broker.py", "src/kworktracker/main/taskiq/scheduler.py"]
 
 [tool.pyrefly]
 project-includes = ["src", "tests"]
