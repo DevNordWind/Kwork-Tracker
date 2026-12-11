@@ -4,8 +4,8 @@
 
 Telegram-бот, уведомляющий о новых проектах на бирже Kwork, *вдохновленный принципами чистой архитектуры*
 
-[![CI](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?branch=main&label=CI)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![coverage](https://img.shields.io/codecov/c/github/OWNER/REPO/main)](https://codecov.io/gh/OWNER/REPO)<br>
+[![CI](https://img.shields.io/github/actions/workflow/status/DevNordWind/Kwork-Tracker/ci.yaml?branch=main&label=CI)](https://github.com/DevNordWind/Kwork-Tracker/actions/workflows/ci.yaml)
+[![coverage](https://img.shields.io/codecov/c/github/DevNordWind/Kwork-Tracker/main)](https://codecov.io/gh/DevNordWind/Kwork-Tracker)<br>
 **Русский** · [**English**](docs/README_en.md)
 
 </div>
