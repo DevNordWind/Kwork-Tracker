@@ -77,7 +77,7 @@ uv run python -m kworktracker.main.aiogram.polling
 
 ## Стек
 
-- Python 3.14
+- Python 3.15
 - TaskIQ + Redis
 - SQLAlchemy + Alembic
 - Dishka
